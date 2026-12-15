@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea Transit Pass &amp; Budget Calculator: T-money vs Climate Card</title>
+<meta name="description" content="Compare a T-money card with Seoul's Climate Card pass on 2026 fares, add the Incheon Airport train, and see your Korea trip budget in won and dollars.">
+<link rel="canonical" href="https://qjfjwl2156.github.io/korea-transit-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Korea Field">
+<meta property="og:title" content="Korea Transit Pass &amp; Budget Calculator (T-money vs Climate Card)">
+<meta property="og:description" content="Which is cheaper for your Seoul trip — a T-money card or the Climate Card short-term pass? Check it against 2026 fares, then see your whole trip budget in won and dollars.">
+<meta property="og:url" content="https://qjfjwl2156.github.io/korea-transit-calculator/">
+<meta property="og:image" content="https://qjfjwl2156.github.io/korea-transit-calculator/og-transit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Korea Field travel tools — Korea Transit Pass and Trip Budget Calculator">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Korea Transit Pass &amp; Trip Budget Calculator">
+<meta name="twitter:description" content="T-money vs Climate Card on 2026 fares, plus your daily trip budget in won and US dollars.">
+<meta name="twitter:image" content="https://qjfjwl2156.github.io/korea-transit-calculator/og-transit.jpg">
+<meta name="twitter:image:alt" content="Korea Field travel tools — Korea Transit Pass and Trip Budget Calculator">
+
+<meta name="theme-color" content="#0d3b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3b4f'/%3E%3Cpath d='M16 40h32M20 40V26a12 12 0 0 1 24 0v14' fill='none' stroke='%2338d6b0' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<style>
+:root{
+  --ink:#0f2431;
+  --ink-soft:#3d5566;
+  --muted:#6b8093;
+  --line:#e2e9ef;
+  --bg:#f2f6f8;
+  --card:#ffffff;
+  --accent:#0d3b4f;
+  --teal:#12907e;
+  --teal-soft:#e3f6f1;
+  --amber:#b26a00;
+  --amber-soft:#fff4e0;
+  --good:#0f7b57;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,36,49,.05), 0 10px 28px -14px rgba(15,36,49,.22);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(18,144,126,.35)}
+a:hover{border-bottom-color:var(--teal)}
+
+/* ---------- header ---------- */
+.site-head{background:linear-gradient(160deg,#0d3b4f 0%,#12556b 62%,#0f6b63 100%);color:#eaf4f6;padding:22px 0 64px;position:relative;overflow:hidden}
+.site-head::after{
+  content:"";position:absolute;right:-90px;top:-70px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(56,214,176,.30),rgba(56,214,176,0) 68%);
+}
+.site-head .wrap{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8fdcc9;font-weight:600}
+.brand span.dot{width:7px;height:7px;border-radius:50%;background:#38d6b0}
+h1{font-size:clamp(1.65rem,4.6vw,2.5rem);line-height:1.2;letter-spacing:-.02em;margin:14px 0 12px;max-width:20ch}
+.lede{margin:0;max-width:56ch;color:#c7dde3;font-size:1.02rem}
+
+/* ---------- layout ---------- */
+main{padding-bottom:40px}
+.pull{margin-top:-44px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.card + .card{margin-top:20px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
+h2{font-size:1.28rem;line-height:1.3;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:1.02rem;margin:0 0 6px}
+.sub{margin:0 0 18px;color:var(--muted);font-size:.94rem}
+
+/* ---------- controls ---------- */
+.ctrl-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+@media (max-width:700px){.ctrl-grid{grid-template-columns:1fr;gap:20px}}
+.field{min-width:0}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.field label,.field .lab{font-weight:600;font-size:.95rem}
+.value-chip{
+  font-variant-numeric:tabular-nums;font-weight:700;font-size:.95rem;color:var(--accent);
+  background:#eef6f7;border:1px solid #d9e9ec;border-radius:999px;padding:1px 11px;white-space:nowrap;
+}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:#dbe6ec}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--teal);border:3px solid #fff;box-shadow:0 1px 4px rgba(15,36,49,.35)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#dbe6ec}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--teal);border:3px solid #fff;box-shadow:0 1px 4px rgba(15,36,49,.35)}
+.scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:-2px}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative;display:inline-flex}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}
+.pill span{
+  display:inline-block;padding:8px 14px;border:1px solid #d6e2e8;border-radius:999px;background:#fbfdfe;
+  font-size:.9rem;font-weight:600;color:var(--ink-soft);cursor:pointer;line-height:1.3;transition:.15s;
+}
+.pill input:hover + span{border-color:#b9cfd8}
+.pill input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill input:focus-visible + span{outline:2px solid var(--teal);outline-offset:2px}
+.hint{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.check{display:flex;align-items:flex-start;gap:9px;margin-top:12px;font-size:.9rem;color:var(--ink-soft);cursor:pointer;line-height:1.45}
+.check input{width:18px;height:18px;accent-color:var(--teal);margin:1px 0 0}
+.style-note{font-size:.82rem;color:var(--muted);margin-top:10px;line-height:1.5}
+
+/* ---------- verdict ---------- */
+.verdict{
+  display:flex;align-items:center;gap:14px;border-radius:14px;padding:14px 16px;margin-bottom:18px;
+  background:var(--teal-soft);border:1px solid #bfe9df;
+}
+.verdict[data-tone="warn"]{background:var(--amber-soft);border-color:#f3dcb4}
+.verdict[data-tone="even"]{background:#eef2f6;border-color:#dbe4ec}
+.verdict .badge{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--teal);padding:5px 10px;border-radius:8px}
+.verdict[data-tone="warn"] .badge{background:var(--amber)}
+.verdict[data-tone="even"] .badge{background:#5c7383}
+.verdict p{margin:0;font-size:.98rem}
+@media (max-width:560px){
+  .verdict{flex-direction:column;align-items:flex-start;gap:8px}
+  .verdict p{font-size:.95rem}
+  .badge{padding:4px 9px}
+  .pass-top{flex-wrap:wrap;gap:6px}
+  .pass-top .tag{order:0;margin-left:auto}
+  .pass h3{order:1;flex:1 0 100%}
+}
+.verdict strong{font-size:1.05rem}
+
+/* ---------- pass cards ---------- */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.compare{grid-template-columns:1fr}}
+.pass{border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;background:#fcfdfe;min-width:0}
+.pass.win{border-color:#9fdecb;background:linear-gradient(180deg,#f4fdfa,#fcfdfe)}
+.pass-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pass h3{font-size:.95rem;color:var(--ink-soft);font-weight:700;letter-spacing:.01em;flex:1 1 auto;min-width:0}
+.tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:#e6edf2;color:#4b6273;white-space:nowrap}
+.pass.win .tag{background:var(--good);color:#fff}
+.tag.lose{background:#f2e7e3;color:#8a4b32}
+.amount{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.amount small{font-size:.85rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.per{font-size:.85rem;color:var(--muted);margin:2px 0 0}
+.pass ul{margin:10px 0 0;padding-left:0;list-style:none;font-size:.84rem;color:var(--ink-soft)}
+.pass li{position:relative;padding-left:14px;margin:3px 0}
+.pass li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#a9c2cd}
+.bars{margin:16px 0 0}
+.bar-row{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+.bar-track{height:9px;border-radius:99px;background:#e5edf1;overflow:hidden;margin-top:4px}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#4a90a4,#12907e);transition:width .35s ease}
+.bar-fill.alt{background:linear-gradient(90deg,#c9a15a,#b26a00)}
+
+/* ---------- budget ---------- */
+.budget{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+@media (max-width:760px){.budget{grid-template-columns:1fr}}
+.total-krw{font-size:clamp(1.55rem,5vw,2.05rem);font-weight:800;letter-spacing:-.02em;margin:2px 0 0;font-variant-numeric:tabular-nums;line-height:1.2}
+.total-krw .dash{color:var(--muted);font-weight:600;font-size:.7em;margin:0 4px}
+.total-usd{font-size:1rem;color:var(--ink-soft);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.pill-line{display:inline-flex;gap:6px;align-items:center;background:#eef6f7;border:1px solid #dbe9ec;border-radius:999px;padding:2px 11px;font-size:.82rem;color:var(--accent);margin-top:10px}
+table.break{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+table.break th,table.break td{text-align:left;padding:8px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+table.break th{font-weight:600;color:var(--ink-soft);font-size:.85rem}
+table.break td.num{text-align:right;white-space:nowrap}
+table.break tr:last-child th,table.break tr:last-child td{border-bottom:none}
+table.break .muted{color:var(--muted);font-size:.8rem;display:block;font-weight:500}
+.rate-box{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:.84rem;color:var(--muted)}
+.rate-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.rate-row label{font-weight:600;color:var(--ink-soft)}
+.rate-row input{
+  font:inherit;font-size:.9rem;font-variant-numeric:tabular-nums;width:96px;padding:5px 9px;border:1px solid #d6e2e8;border-radius:8px;background:#fff;color:var(--ink);
+}
+.rate-row input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+
+/* ---------- notes / faq ---------- */
+.assume{margin:0;padding-left:20px;font-size:.9rem;color:var(--ink-soft)}
+.assume li{margin:6px 0}
+details{border:1px solid var(--line);border-radius:12px;background:#fcfdfe;padding:0;margin-top:10px;overflow:hidden}
+details summary{
+  cursor:pointer;list-style:none;padding:14px 44px 14px 16px;font-weight:600;font-size:.95rem;position:relative;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{
+  content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:1.3rem;font-weight:400;line-height:1;
+}
+details[open] summary::after{content:"–"}
+details .a{padding:0 16px 16px;font-size:.92rem;color:var(--ink-soft)}
+details .a p{margin:0 0 8px}
+details .a p:last-child{margin:0}
+details[open]{background:#fff}
+.src{list-style:none;padding:0;margin:0;font-size:.86rem}
+.src li{padding:9px 0;border-bottom:1px dashed var(--line);color:var(--ink-soft)}
+.src li:last-child{border-bottom:none}
+.src a{word-break:break-word}
+.src .what{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.foot{color:var(--muted);font-size:.8rem;padding:26px 0 40px;text-align:center;line-height:1.7}
+.notice{background:var(--amber-soft);border:1px solid #f3dcb4;border-radius:12px;padding:12px 14px;font-size:.85rem;color:#6b4a12;margin-top:16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media (max-width:560px){
+  table.break, table.break tbody{display:block}
+  table.break tr{display:block;padding:10px 0;border-bottom:1px dashed var(--line)}
+  table.break th, table.break td{display:block;padding:0;border:none}
+  table.break td.num{text-align:left;margin-top:3px;font-size:1.02rem;font-weight:700;color:var(--ink)}
+  table.break tbody tr:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> Korea Field · Travel Tools</div>
+    <h1>Korea Transit Pass &amp; Trip Budget Calculator</h1>
+    <p class="lede">T-money card or Seoul's Climate Card short-term pass? Pick your trip below and see the real 2026 fares side by side — then your whole budget in won and US dollars.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap pull">
+
+    <!-- ================= 1. INPUTS ================= -->
+    <section class="card" aria-labelledby="step1">
+      <p class="eyebrow">Step 1</p>
+      <h2 id="step1">Tell us about your trip</h2>
+      <p class="sub">Four choices. Everything updates as you move.</p>
+
+      <div class="ctrl-grid">
+        <div class="field">
+          <div class="field-head">
+            <label for="days">Length of stay</label>
+            <span class="value-chip" id="daysOut">5 days</span>
+          </div>
+          <input type="range" id="days" min="1" max="14" step="1" value="5" aria-describedby="daysScale">
+          <div class="scale" id="daysScale"><span>1 day</span><span>14 days</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="rides">Rides per day <span style="font-weight:500;color:var(--muted)">(subway + bus)</span></label>
+            <span class="value-chip" id="ridesOut">4 rides</span>
+          </div>
+          <input type="range" id="rides" min="0" max="10" step="1" value="4" aria-describedby="ridesScale">
+          <div class="scale" id="ridesScale"><span>0</span><span>10</span></div>
+          <p class="hint">A trip with a transfer inside 30 minutes counts as one ride on Seoul's system.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><span class="lab" id="airLab">Incheon Airport train (AREX)</span></div>
+          <div class="pills" role="radiogroup" aria-labelledby="airLab">
+            <label class="pill"><input type="radio" name="airport" value="express"><span>Express</span></label>
+            <label class="pill"><input type="radio" name="airport" value="allstop" checked><span>All-stop</span></label>
+            <label class="pill"><input type="radio" name="airport" value="none"><span>Not using it</span></label>
+          </div>
+          <label class="check"><input type="checkbox" id="roundtrip" checked> Round trip (same train back to the airport)</label>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><span class="lab" id="styleLab">Travel style</span></div>
+          <div class="pills" role="radiogroup" aria-labelledby="styleLab">
+            <label class="pill"><input type="radio" name="style" value="budget"><span>Budget</span></label>
+            <label class="pill"><input type="radio" name="style" value="standard" checked><span>Standard</span></label>
+            <label class="pill"><input type="radio" name="style" value="comfort"><span>Comfort</span></label>
+          </div>
+          <p class="style-note" id="styleNote">Reference spending ranges for food, a bed and tickets, not official prices. You can read them in the breakdown below.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. PASS COMPARISON ================= -->
+    <section class="card" aria-labelledby="step2">
+      <p class="eyebrow">Step 2</p>
+      <h2 id="step2">Which pass is cheaper for you</h2>
+      <p class="sub">Fares only — the one-off price of the card itself is counted further down.</p>
+
+      <div class="verdict" id="verdict" data-tone="good" aria-live="polite">
+        <span class="badge" id="verdictBadge">Climate Card</span>
+        <p id="verdictText"><strong>Climate Card saves you ₩0</strong> over T-money for this trip.</p>
+      </div>
+
+      <div class="compare">
+        <div class="pass" id="passTmoney">
+          <div class="pass-top">
+            <h3>T-money · pay as you go</h3>
+            <span class="tag" id="tagTmoney">Standard</span>
+          </div>
+          <p class="amount" id="tTotal">₩0</p>
+          <p class="per" id="tPer">≈ ₩0 per day</p>
+          <ul>
+            <li>Subway ₩1,550 per ride, city bus ₩1,500</li>
+            <li>Free transfer within 30 minutes</li>
+            <li>Works on every subway and bus in Korea</li>
+            <li>Any leftover balance is refundable</li>
+          </ul>
+        </div>
+
+        <div class="pass" id="passClimate">
+          <div class="pass-top">
+            <h3>Climate Card · short-term pass</h3>
+            <span class="tag" id="tagClimate">Standard</span>
+          </div>
+          <p class="amount" id="cTotal">₩0</p>
+          <p class="per" id="cPer">≈ ₩0 per day</p>
+          <ul>
+            <li>Unlimited Seoul subway and city buses</li>
+            <li id="passMix">Pass: —</li>
+            <li>Not covered: Shinbundang line, GTX, airport buses, buses of other cities</li>
+            <li>Subway rides that end outside Seoul are charged in full</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bars" aria-hidden="true">
+        <div class="bar-row">
+          <div>T-money <span id="barTLabel" style="float:right;color:var(--ink-soft)"></span></div>
+          <div class="bar-track"><div class="bar-fill" id="barT" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div>Climate Card <span id="barCLabel" style="float:right;color:var(--ink-soft)"></span></div>
+          <div class="bar-track"><div class="bar-fill alt" id="barC" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <p class="hint" id="breakEven">—</p>
+      <div class="notice" id="airNotice">Airport note.</div>
+    </section>
+
+    <!-- ================= 3. TRIP BUDGET ================= -->
+    <section class="card" aria-labelledby="step3">
+      <p class="eyebrow">Step 3</p>
+      <h2 id="step3">Your trip budget</h2>
+      <p class="sub" id="budgetSub">Transport on the cheaper pass, plus food, a bed and tickets at your travel style.</p>
+
+      <div class="budget">
+        <div>
+          <div class="total-krw" id="totalKrw">₩0</div>
+          <div class="total-usd" id="totalUsd">≈ $0</div>
+          <div class="pill-line"><span id="perDayKrw">₩0 / day</span> <span style="opacity:.45">·</span> <span id="perDayUsd">$0 / day</span></div>
+          <p class="per" id="nightNote" style="margin-top:10px">—</p>
+
+          <div class="rate-box">
+            <div>Dollar figures use the rate below. Change it to your own card or bank rate.</div>
+            <div class="rate-row">
+              <label for="rate">₩ per US$1</label>
+              <input type="number" id="rate" value="1340" min="500" max="3000" step="1" inputmode="numeric">
+              <span id="rateNote">Reference ₩1,340 = $1 · Seoul FX close, 15 Dec 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <table class="break">
+            <caption class="sr-only">Budget breakdown in Korean won</caption>
+            <tbody>
+              <tr><th>Transport <span class="muted" id="breakTransportNote">—</span></th><td class="num" id="bTransport">₩0</td></tr>
+              <tr><th>Food &amp; drink <span class="muted" id="breakFoodNote">—</span></th><td class="num" id="bFood">₩0</td></tr>
+              <tr><th>Stay <span class="muted" id="breakStayNote">—</span></th><td class="num" id="bStay">₩0</td></tr>
+              <tr><th>Activities &amp; tickets <span class="muted" id="breakActNote">—</span></th><td class="num" id="bAct">₩0</td></tr>
+              <tr><th>Card purchase <span class="muted" id="breakCardNote">—</span></th><td class="num" id="bCard">₩0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="card" aria-labelledby="how">
+      <h2 id="how">How the numbers are worked out</h2>
+      <p class="sub">Every fare below is the published adult rate on 16 December 2026, not an estimate.</p>
+      <ul class="assume">
+        <li><strong>Subway ₩1,550</strong> per adult ride with a transport card (Seoul, Incheon, Gyeonggi and Korail metro). A single paper ticket costs ₩100 more. Raised from ₩1,400 on 28 June 2025.</li>
+        <li><strong>City bus ₩1,500</strong> on trunk and branch lines. Village buses are ₩1,200 and late-night buses ₩2,500. The calculator uses the subway rate as the per-ride price, so a bus-heavy day comes out slightly cheaper than shown.</li>
+        <li><strong>Transfers:</strong> change between subway and bus inside 30 minutes and you pay the higher of the two fares once.</li>
+        <li><strong>Climate Card short-term pass</strong> is sold as a 1, 2, 3, 5 or 7-day pass, and the days start on the day you load it. Longer stays buy passes back-to-back, so 8 days is a 7-day plus a 1-day pass.</li>
+        <li><strong>AREX all-stop train</strong> Seoul Station ↔ Incheon Airport Terminal 1 is ₩4,750 with a card; Terminal 2 is ₩5,350. The <strong>Express</strong> is a separate reserved-seat ticket at ₩13,000.</li>
+        <li><strong>Card purchase</strong> is one-off and never refunded: ₩4,000 for the TMONEY Travel Card, ₩3,000 for the plastic Climate Card (the mobile Climate Card on an Android phone has no card fee).</li>
+        <li><strong>Stay</strong> counts nights as days minus one. Food, stay and activities are planning ranges, not official data — they are there to give the transport numbers a sense of scale.</li>
+      </ul>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="card" aria-labelledby="faq">
+      <h2 id="faq">Questions travellers ask</h2>
+
+      <details>
+        <summary>Is T-money or the Climate Card cheaper for my trip?</summary>
+        <div class="a">
+          <p>It comes down to how often you ride. A Climate Card short-term pass is worth it once your rides cost more than the pass, which takes about 3 subway rides a day on a 1-day pass and about 2 a day on any longer pass — the pass gets cheaper per day as it gets longer.</p>
+          <p>If you mostly walk, take a taxi, or leave Seoul for day trips on the KTX or intercity buses, T-money wins, because the pass only covers Seoul's subway and Seoul-licensed buses. Use the calculator above with your own numbers.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What exactly does the Climate Card short-term pass cover?</summary>
+        <div class="a">
+          <p>Unlimited rides on Seoul subway lines inside Seoul, and on buses licensed by the Seoul city government — trunk, branch, village, late-night and circular buses, even when they cross into Gyeonggi or Incheon.</p>
+          <p>Not covered: the Shinbundang line, GTX, subway stations outside Seoul, wide-area and airport limousine buses, buses licensed by other cities, the Ttareungi bike share and the Han River bus. If you tap in inside the covered area and tap out beyond it, the whole fare is charged at the gate.</p>
+          <p>On an Android phone (OS 12 or newer) the pass lives in the Mobile T-money app. On an iPhone you need the plastic card, bought for ₩3,000 from a ticket machine on lines 1–8 or a convenience store nearby; load it on the spot, because the day you load it is the day it starts.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Can I use the Climate Card to get to and from Incheon Airport?</summary>
+        <div class="a">
+          <p>One direction only, and only on the all-stop train. Since 1 October 2026 a pass holder may ride from Seoul to Incheon Airport Terminal 1 or 2 and exit — that trip is included.</p>
+          <p>You cannot board at the airport with the pass, so the trip into Seoul needs a separate ticket (₩4,750 to Seoul Station on the all-stop train). The Express train is never covered, in either direction.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Is the AREX Express train worth the extra money?</summary>
+        <div class="a">
+          <p>The Express runs non-stop between Seoul Station and the airport in 43 minutes to Terminal 1 and 51 minutes to Terminal 2, with a reserved seat. The all-stop train takes about 59–66 minutes and stops at Hongdae, Gongdeok, Gimpo Airport and others.</p>
+          <p>At ₩13,000 against ₩4,750, the Express buys you roughly 15 minutes and a guaranteed seat. It pays off if you land tired with heavy bags, or if you are catching a flight and want the buffer. If you are staying in Hongdae or Gongdeok, the all-stop train drops you closer than the Express does.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Where do I buy a T-money card, and what does it cost?</summary>
+        <div class="a">
+          <p>Any convenience store — CU, GS25, 7-Eleven, emart24 — including the shops on the arrivals floor at Incheon Airport. The card costs about ₩4,000 for the TMONEY Travel Card and is not refundable; only the balance you load is.</p>
+          <p>Top it up with cash at the counter or a station machine, in ₩1,000 steps. When you leave, hand the card back at a convenience store to get the remaining balance in cash, minus a ₩500 fee. Refund counters and limits differ from shop to shop, so keep the balance low near the end of your trip rather than loading ₩50,000 up front.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= SOURCES ================= -->
+    <section class="card" aria-labelledby="src">
+      <h2 id="src">Official sources</h2>
+      <p class="sub">Checked 16 December 2026. Fares change — open the source before you rely on a number.</p>
+      <ul class="src">
+        <li><a href="https://sftc.seoul.go.kr/seoul/mulga/main/contents.do?menuNo=200021" target="_blank" rel="noopener nofollow">Seoul Metropolitan Government — public transport fares (subway)</a><span class="what">Seoul price information portal · subway ₩1,550 by card, distance-based additions</span></li>
+        <li><a href="https://sftc.seoul.go.kr/seoul/mulga/main/contents.do?menuNo=200022" target="_blank" rel="noopener nofollow">Seoul Metropolitan Government — public transport fares (bus)</a><span class="what">Trunk and branch bus ₩1,500, village ₩1,200, late-night ₩2,500</span></li>
+        <li><a href="https://news.seoul.go.kr/traffic/archives/510651" target="_blank" rel="noopener nofollow">Seoul City — Climate Card short-term pass</a><span class="what">Pass prices, coverage, Incheon Airport alighting rule, refund terms</span></li>
+        <li><a href="https://www.airportrailroad.com/train/normal/fare" target="_blank" rel="noopener nofollow">AREX — all-stop train fares</a><span class="what">Station-to-station table by transit card, Seoul Station to Terminal 1 ₩4,750</span></li>
+        <li><a href="https://www.airportrailroad.com/train/express/introduce" target="_blank" rel="noopener nofollow">AREX — Express train</a><span class="what">₩13,000 adult fare, journey times, separate ticket required</span></li>
+        <li><a href="https://pay.tmoney.co.kr/ncs/pct/ugd/ReadFrgnGd.dev" target="_blank" rel="noopener nofollow">T-money — foreign visitor guide</a><span class="what">Top-up limits in ₩1,000 steps, refund and ₩500 fee</span></li>
+        <li><a href="https://tmoney.co.kr/aeb/biz/bridge/foreignTravel.dev" target="_blank" rel="noopener nofollow">T-money — travel cards for visitors</a><span class="what">TMONEY Travel Card ₩4,000, where it is sold</span></li>
+        <li><a href="https://pay.tmoney.co.kr/ncs/pct/ugd/ReadClmtAcmpCardFrgnGd.dev" target="_blank" rel="noopener nofollow">T-money — Climate Card guide (English)</a><span class="what">Physical card ₩3,000, pass prices, start-of-use rule</span></li>
+      </ul>
+      <p class="foot" style="padding-bottom:0">Korea Field is an independent travel guide. We are not the Seoul Metropolitan Government, AREX or T-money, and no one paid for a place on this page. Dollar conversions are a convenience, not an exchange service.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="wrap foot">
+  © 2026 Korea Field · Travel Tools
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Korea Transit Pass & Trip Budget Calculator",
+      "url": "https://qjfjwl2156.github.io/korea-transit-calculator/",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "description": "Compare a T-money card with the Seoul Climate Card short-term pass using published 2026 fares, add the Incheon Airport train, and estimate a trip budget in Korean won and US dollars.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Korea Field", "url": "https://qjfjwl2156.github.io/korea-transit-calculator/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is T-money or the Climate Card cheaper for my trip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Climate Card short-term pass is worth it once your rides cost more than the pass — about 3 subway rides a day on a 1-day pass and about 2 a day on any longer pass. If you mostly walk, take taxis or leave Seoul for day trips, T-money is cheaper because the pass only covers Seoul's subway and Seoul-licensed buses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What exactly does the Climate Card short-term pass cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unlimited rides on Seoul subway lines inside Seoul and on buses licensed by the Seoul city government, including village and late-night buses. It does not cover the Shinbundang line, GTX, subway stations outside Seoul, airport limousine buses, the bike share or the Han River bus."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the Climate Card to get to and from Incheon Airport?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One direction only, on the all-stop train. Since 1 October 2026 a pass holder can ride from Seoul to Incheon Airport Terminal 1 or 2 and exit. You cannot board at the airport with the pass, and the Express train is never covered."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the AREX Express train worth the extra money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Express takes 43 minutes to Terminal 1 with a reserved seat for ₩13,000, against about 59 minutes and ₩4,750 on the all-stop train. It is worth it with heavy bags or a tight flight connection; if you stay in Hongdae or Gongdeok the all-stop train drops you closer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I buy a T-money card and what does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At any convenience store, including the arrivals floor at Incheon Airport. The TMONEY Travel Card costs about ₩4,000 and the card fee is not refundable. Top up with cash in ₩1,000 steps, and refund the remaining balance at a convenience store before you fly out, minus a ₩500 fee."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---- published fares, checked 16 Dec 2026 ---- */
+  var FARE_SUBWAY = 1550;      // Seoul metro base fare, adult transport card
+  var AREX = { express: 13000, allstop: 4750 };  // adult; all-stop = Seoul Stn ↔ T1
+  var PASS_TIERS = [[1, 5000], [2, 8000], [3, 10000], [5, 15000], [7, 20000]];
+  var CARD_COST = { tmoney: 4000, climate: 3000 };
+
+  var STYLES = {
+    budget:   { food: [20000, 30000],  stay: [35000, 60000],   act: [5000, 15000]  },
+    standard: { food: [35000, 55000],  stay: [80000, 120000],  act: [15000, 30000] },
+    comfort:  { food: [70000, 110000], stay: [160000, 250000], act: [30000, 60000] }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) { return '₩' + Math.round(n).toLocaleString('en-US'); };
+  var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+
+  /* cheapest way to cover N days with 1/2/3/5/7-day passes */
+  function passPlan(days) {
+    var dp = [{ cost: 0, combo: [] }];
+    for (var i = 1; i <= days; i++) {
+      var best = null;
+      for (var t = 0; t < PASS_TIERS.length; t++) {
+        var d = PASS_TIERS[t][0], c = PASS_TIERS[t][1];
+        if (i - d < 0) continue;
+        var prev = dp[i - d];
+        var cand = { cost: prev.cost + c, combo: prev.combo.concat([d]) };
+        if (!best || cand.cost < best.cost) best = cand;
+      }
+      dp[i] = best;
+    }
+    var combo = dp[days].combo.slice().sort(function (a, b) { return b - a; });
+    return { cost: dp[days].cost, combo: combo };
+  }
+
+  function mid(range) { return (range[0] + range[1]) / 2; }
+
+  function readState() {
+    var air = document.querySelector('input[name="airport"]:checked');
+    var style = document.querySelector('input[name="style"]:checked');
+    var rate = parseFloat($('rate').value);
+    if (!isFinite(rate) || rate < 100) rate = 1340;
+    return {
+      days: parseInt($('days').value, 10),
+      rides: parseInt($('rides').value, 10),
+      airport: air ? air.value : 'none',
+      roundtrip: $('roundtrip').checked,
+      style: style ? style.value : 'standard',
+      rate: rate
+    };
+  }
+
+  function render() {
+    var s = readState();
+    var days = s.days, rides = s.rides;
+
+    /* ---------- labels ---------- */
+    $('daysOut').textContent = days + (days === 1 ? ' day' : ' days');
+    $('ridesOut').textContent = rides + (rides === 1 ? ' ride' : ' rides');
+
+    /* ---------- T-money ---------- */
+    var fareDays = days * rides * FARE_SUBWAY;
+    var legs = (s.airport === 'none') ? 0 : (s.roundtrip ? 2 : 1);
+    var airT = (s.airport === 'none') ? 0 : AREX[s.airport] * legs;
+    var tTotal = fareDays + airT;
+
+    /* ---------- Climate Card ---------- */
+    var plan = passPlan(days);
+    var passCost = plan.cost;
+    /* arrival leg always paid; departure leg free on the all-stop train only */
+    var airC = 0;
+    if (s.airport !== 'none') {
+      var paidLegs = (s.roundtrip && s.airport === 'express') ? 2 : 1;
+      airC = AREX[s.airport] * paidLegs;
+    }
+    var cTotal = passCost + airC;
+
+    /* ---------- verdict ---------- */
+    var diff = tTotal - cTotal;
+    var v = $('verdict'), badge = $('verdictBadge'), text = $('verdictText');
+    var climateWins = diff > 0;
+    $('passTmoney').className = 'pass' + (climateWins ? '' : ' win');
+    $('passClimate').className = 'pass' + (climateWins ? ' win' : '');
+    $('tagTmoney').textContent = '';
+    $('tagClimate').textContent = '';
+
+    var tTag = $('tagTmoney'), cTag = $('tagClimate');
+    if (Math.abs(diff) < 1) {
+      tTag.textContent = 'Same price'; tTag.className = 'tag';
+      cTag.textContent = 'Same price'; cTag.className = 'tag';
+    } else if (climateWins) {
+      tTag.textContent = '+' + won(diff); tTag.className = 'tag lose';
+      cTag.textContent = 'Cheaper'; cTag.className = 'tag';
+    } else {
+      tTag.textContent = 'Cheaper'; tTag.className = 'tag';
+      cTag.textContent = '+' + won(-diff); cTag.className = 'tag lose';
+    }
+    if (Math.abs(diff) < 1) {
+      v.dataset.tone = 'even';
+      badge.textContent = 'Even';
+      text.innerHTML = '<strong>Both come to about the same.</strong> Pick T-money if you want one card for the whole country.';
+    } else if (climateWins) {
+      v.dataset.tone = 'good';
+      badge.textContent = 'Climate Card';
+      text.innerHTML = '<strong>Climate Card saves you ' + won(diff) + '</strong> on transport for this trip.';
+    } else {
+      v.dataset.tone = 'warn';
+      badge.textContent = 'T-money';
+      text.innerHTML = '<strong>T-money saves you ' + won(-diff) + '</strong> on transport for this trip — the pass would not pay for itself.';
+    }
+
+    /* ---------- pass card numbers ---------- */
+    $('tTotal').textContent = won(tTotal);
+    $('tPer').innerHTML = '≈ ' + won(tTotal / days) + ' per day' + (airT ? ' <span style="opacity:.7">(incl. ' + won(airT) + ' airport train)</span>' : '');
+    $('cTotal').textContent = won(cTotal);
+    $('cPer').innerHTML = '≈ ' + won(cTotal / days) + ' per day' + (airC ? ' <span style="opacity:.7">(incl. ' + won(airC) + ' airport train)</span>' : '');
+
+    $('passMix').textContent = 'Pass: ' + plan.combo.map(function (d) { return d + '-day'; }).join(' + ') + ' = ' + won(passCost);
+
+    /* ---------- bars ---------- */
+    var max = Math.max(tTotal, cTotal, 1);
+    $('barT').style.width = Math.round((tTotal / max) * 100) + '%';
+    $('barC').style.width = Math.round((cTotal / max) * 100) + '%';
+    $('barTLabel').textContent = won(tTotal);
+    $('barCLabel').textContent = won(cTotal);
+
+    /* ---------- break-even ---------- */
+    var need = passCost / (days * FARE_SUBWAY);
+    $('breakEven').textContent = 'Break-even: a ' + plan.combo.map(function (d) { return d + '-day'; }).join(' + ') +
+      ' pass (' + won(passCost) + ') pays off from about ' + (Math.ceil(need * 10) / 10) + ' subway rides a day. You plan ' +
+      rides + (rides === 1 ? ' ride' : ' rides') + '.';
+
+    /* ---------- airport rule ---------- */
+    var notice = $('airNotice');
+    if (s.airport === 'none') {
+      notice.textContent = 'You are not using the airport train, so no airport fare is added. An airport limousine bus or taxi is not covered by the Climate Card either.';
+    } else if (s.airport === 'allstop') {
+      notice.textContent = 'All-stop train: ₩4,750 from Seoul Station to Terminal 1 (₩5,350 to Terminal 2). The Climate Card counts the trip to the airport, but not the trip in from it — that leg is paid either way.';
+    } else {
+      notice.textContent = 'The AREX Express (₩13,000) is a separate reserved-seat ticket, so neither pass covers it. The fare is counted the same in both columns.';
+    }
+
+    /* ---------- trip budget ---------- */
+    var st = STYLES[s.style];
+    var nights = Math.max(days - 1, 0);
+    var useClimate = climateWins;
+    var chosen = useClimate ? cTotal : tTotal;
+    var cardCost = useClimate ? CARD_COST.climate : CARD_COST.tmoney;
+    var transport = chosen + cardCost;
+
+    var foodLo = st.food[0] * days, foodHi = st.food[1] * days;
+    var stayLo = st.stay[0] * nights, stayHi = st.stay[1] * nights;
+    var actLo = st.act[0] * days, actHi = st.act[1] * days;
+
+    var lo = transport + foodLo + stayLo + actLo;
+    var hi = transport + foodHi + stayHi + actHi;
+
+    $('totalKrw').innerHTML = won(lo) + '<span class="dash">–</span>' + won(hi);
+    $('totalUsd').textContent = '≈ ' + usd(lo / s.rate) + ' – ' + usd(hi / s.rate);
+    $('perDayKrw').textContent = won(lo / days) + ' – ' + won(hi / days) + ' / day';
+    $('perDayUsd').textContent = usd(lo / s.rate / days) + ' – ' + usd(hi / s.rate / days) + ' / day';
+    $('nightNote').textContent = days + (days === 1 ? ' day' : ' days') + ' · ' + nights +
+      (nights === 1 ? ' night' : ' nights') + ' · transport on the ' + (useClimate ? 'Climate Card' : 'T-money card');
+
+    $('budgetSub').textContent = 'Transport on the ' + (useClimate ? 'Climate Card' : 'T-money card') +
+      ', plus food, a bed and tickets at your travel style.';
+
+    $('bTransport').textContent = won(chosen);
+    $('breakTransportNote').textContent = (useClimate ? 'Climate Card' : 'T-money') + ' fares';
+    $('bFood').textContent = won(foodLo) + ' – ' + won(foodHi);
+    $('breakFoodNote').textContent = won(st.food[0]) + '–' + won(st.food[1]) + ' / day';
+    $('bStay').textContent = nights ? won(stayLo) + ' – ' + won(stayHi) : '—';
+    $('breakStayNote').textContent = nights ? won(st.stay[0]) + '–' + won(st.stay[1]) + ' × ' + nights + (nights === 1 ? ' night' : ' nights') : 'no nights in this trip';
+    $('bAct').textContent = won(actLo) + ' – ' + won(actHi);
+    $('breakActNote').textContent = won(st.act[0]) + '–' + won(st.act[1]) + ' / day';
+    $('bCard').textContent = won(cardCost);
+    $('breakCardNote').textContent = useClimate ? 'plastic card ₩3,000 (mobile pass: ₩0)' : 'TMONEY Travel Card, not refundable';
+  }
+
+  /* ---------- wiring ---------- */
+  var inputs = document.querySelectorAll('#days, #rides, #roundtrip, #rate, input[name="airport"], input[name="style"]');
+  for (var i = 0; i < inputs.length; i++) {
+    inputs[i].addEventListener('input', render);
+    inputs[i].addEventListener('change', render);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
