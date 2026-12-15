@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea Tax Refund Calculator 2026: How Much VAT You Get Back</title>
+<meta name="description" content="Enter one receipt to see whether Korea's immediate tax refund applies (₩15,000 minimum, under ₩1,000,000 per receipt, ₩5,000,000 per trip), how much comes back, and what is left of the limit.">
+<link rel="canonical" href="https://qjfjwl2156.github.io/korea-transit-calculator/tax-refund/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Korea Field">
+<meta property="og:title" content="Korea Tax Refund &amp; Shopping Calculator 2026">
+<meta property="og:description" content="How much of Korea's 10% VAT comes back on your shopping, whether your receipt qualifies for a refund at the counter, and how much of the ₩5,000,000 trip limit is left.">
+<meta property="og:url" content="https://qjfjwl2156.github.io/korea-transit-calculator/tax-refund/">
+<meta property="og:image" content="https://qjfjwl2156.github.io/korea-transit-calculator/tax-refund/og-taxrefund.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Korea Field travel tools — Korea Tax Refund and Shopping Calculator">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Korea Tax Refund &amp; Shopping Calculator 2026">
+<meta name="twitter:description" content="Whether your receipt qualifies for an immediate refund in the shop, how much comes back, and what is left of the ₩5,000,000 trip limit.">
+<meta name="twitter:image" content="https://qjfjwl2156.github.io/korea-transit-calculator/tax-refund/og-taxrefund.jpg">
+<meta name="twitter:image:alt" content="Korea Field travel tools — Korea Tax Refund and Shopping Calculator">
+
+<meta name="theme-color" content="#0d3b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3b4f'/%3E%3Cpath d='M22 14h20v34l-5-3-5 3-5-3-5 3z' fill='none' stroke='%2338d6b0' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M27 23h10M27 30h10M27 37h6' stroke='%2338d6b0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<style>
+:root{
+  --ink:#0f2431;
+  --ink-soft:#3d5566;
+  --muted:#6b8093;
+  --line:#e2e9ef;
+  --bg:#f2f6f8;
+  --card:#ffffff;
+  --accent:#0d3b4f;
+  --teal:#12907e;
+  --teal-soft:#e3f6f1;
+  --amber:#b26a00;
+  --amber-soft:#fff4e0;
+  --good:#0f7b57;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,36,49,.05), 0 10px 28px -14px rgba(15,36,49,.22);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(18,144,126,.35)}
+a:hover{border-bottom-color:var(--teal)}
+
+/* ---------- header ---------- */
+.site-head{background:linear-gradient(160deg,#0d3b4f 0%,#12556b 62%,#0f6b63 100%);color:#eaf4f6;padding:22px 0 64px;position:relative;overflow:hidden}
+.site-head::after{
+  content:"";position:absolute;right:-90px;top:-70px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(56,214,176,.30),rgba(56,214,176,0) 68%);
+}
+.site-head .wrap{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8fdcc9;font-weight:600}
+.brand span.dot{width:7px;height:7px;border-radius:50%;background:#38d6b0}
+h1{font-size:clamp(1.65rem,4.6vw,2.5rem);line-height:1.2;letter-spacing:-.02em;margin:14px 0 12px;max-width:22ch}
+.lede{margin:0;max-width:56ch;color:#c7dde3;font-size:1.02rem}
+.head-link{margin:16px 0 0;font-size:.87rem}
+.head-link a{color:#a7dfd2;border-bottom-color:rgba(167,223,210,.4)}
+.head-link a:hover{color:#eaf4f6;border-bottom-color:#eaf4f6}
+
+/* ---------- layout ---------- */
+main{padding-bottom:40px}
+.pull{margin-top:-44px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.card + .card{margin-top:20px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
+h2{font-size:1.28rem;line-height:1.3;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:1.02rem;margin:0 0 6px}
+.sub{margin:0 0 18px;color:var(--muted);font-size:.94rem}
+
+/* ---------- controls ---------- */
+.ctrl-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+@media (max-width:700px){.ctrl-grid{grid-template-columns:1fr;gap:20px}}
+.field{min-width:0}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.field label,.field .lab{font-weight:600;font-size:.95rem}
+.value-chip{
+  font-variant-numeric:tabular-nums;font-weight:700;font-size:.95rem;color:var(--accent);
+  background:#eef6f7;border:1px solid #d9e9ec;border-radius:999px;padding:1px 11px;white-space:nowrap;
+}
+.amt-wrap{position:relative;display:flex;align-items:center}
+.amt-wrap .cur{position:absolute;left:13px;font-size:1.32rem;font-weight:800;color:var(--muted);pointer-events:none;line-height:1}
+input.amt{
+  width:100%;font:inherit;font-size:1.32rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  padding:11px 12px 11px 42px;border:1px solid #d6e2e8;border-radius:12px;background:#fbfdfe;color:var(--ink);
+  -moz-appearance:textfield;
+}
+input.amt::-webkit-outer-spin-button,input.amt::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input.amt:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chip{
+  font:inherit;font-size:.82rem;font-weight:600;color:var(--ink-soft);background:#fbfdfe;
+  border:1px solid #d6e2e8;border-radius:999px;padding:5px 11px;cursor:pointer;line-height:1.35;
+}
+.chip:hover{border-color:#b9cfd8;color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:#dbe6ec}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--teal);border:3px solid #fff;box-shadow:0 1px 4px rgba(15,36,49,.35)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#dbe6ec}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--teal);border:3px solid #fff;box-shadow:0 1px 4px rgba(15,36,49,.35)}
+.scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:-2px}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative;display:inline-flex}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}
+.pill span{
+  display:inline-block;padding:8px 14px;border:1px solid #d6e2e8;border-radius:999px;background:#fbfdfe;
+  font-size:.9rem;font-weight:600;color:var(--ink-soft);cursor:pointer;line-height:1.3;transition:.15s;
+}
+.pill input:hover + span{border-color:#b9cfd8}
+.pill input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill input:focus-visible + span{outline:2px solid var(--teal);outline-offset:2px}
+.hint{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+
+/* ---------- verdict ---------- */
+.verdict{
+  display:flex;align-items:center;gap:14px;border-radius:14px;padding:14px 16px;margin-bottom:18px;
+  background:var(--teal-soft);border:1px solid #bfe9df;
+}
+.verdict[data-tone="warn"]{background:var(--amber-soft);border-color:#f3dcb4}
+.verdict[data-tone="even"]{background:#eef2f6;border-color:#dbe4ec}
+.verdict .badge{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--teal);padding:5px 10px;border-radius:8px}
+.verdict[data-tone="warn"] .badge{background:var(--amber)}
+.verdict[data-tone="even"] .badge{background:#5c7383}
+.verdict p{margin:0;font-size:.98rem}
+.verdict strong{font-size:1.05rem}
+@media (max-width:560px){
+  .verdict{flex-direction:column;align-items:flex-start;gap:8px}
+  .verdict p{font-size:.95rem}
+  .badge{padding:4px 9px}
+}
+
+/* ---------- result ---------- */
+.res{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+@media (max-width:760px){.res{grid-template-columns:1fr;gap:18px}}
+.big{font-size:clamp(1.5rem,5.6vw,2.05rem);font-weight:800;letter-spacing:-.02em;margin:2px 0 0;font-variant-numeric:tabular-nums;line-height:1.2}
+.big .dash{color:var(--muted);font-weight:600;font-size:.68em;margin:0 4px}
+.big-usd{font-size:1rem;color:var(--ink-soft);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.pill-line{display:inline-flex;gap:6px;align-items:center;background:#eef6f7;border:1px solid #dbe9ec;border-radius:999px;padding:2px 11px;font-size:.82rem;color:var(--accent);margin-top:10px}
+.per{font-size:.85rem;color:var(--muted);margin:2px 0 0}
+table.break{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+table.break th,table.break td{text-align:left;padding:8px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+table.break th{font-weight:600;color:var(--ink-soft);font-size:.85rem}
+table.break td.num{text-align:right;white-space:nowrap}
+table.break tr:last-child th,table.break tr:last-child td{border-bottom:none}
+table.break .muted{color:var(--muted);font-size:.8rem;display:block;font-weight:500}
+
+.cap{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.cap-head{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+.cap-head b{color:var(--ink-soft);font-weight:700}
+.cap-track{height:9px;border-radius:99px;background:#e5edf1;overflow:hidden;margin-top:7px}
+.cap-fill{height:100%;border-radius:99px;width:0;background:linear-gradient(90deg,#4a90a4,#12907e);transition:width .35s ease}
+.cap-fill.full{background:linear-gradient(90deg,#c9a15a,#b26a00)}
+.cap-foot{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.rate-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:.84rem;color:var(--muted)}
+.rate-row label{font-weight:600;color:var(--ink-soft)}
+.rate-row input{
+  font:inherit;font-size:.9rem;font-variant-numeric:tabular-nums;width:96px;padding:5px 9px;
+  border:1px solid #d6e2e8;border-radius:8px;background:#fff;color:var(--ink);
+}
+.rate-row input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.say{display:flex;gap:10px;align-items:flex-start;background:#f4fafb;border:1px dashed #cfe4e8;border-radius:12px;padding:11px 13px;font-size:.88rem;color:var(--ink-soft);margin-top:16px;line-height:1.55}
+.say b{color:var(--ink)}
+
+/* ---------- notes / faq ---------- */
+.assume{margin:0;padding-left:20px;font-size:.9rem;color:var(--ink-soft)}
+.assume li{margin:6px 0}
+details{border:1px solid var(--line);border-radius:12px;background:#fcfdfe;padding:0;margin-top:10px;overflow:hidden}
+details summary{
+  cursor:pointer;list-style:none;padding:14px 44px 14px 16px;font-weight:600;font-size:.95rem;position:relative;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{
+  content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:1.3rem;font-weight:400;line-height:1;
+}
+details[open] summary::after{content:"–"}
+details .a{padding:0 16px 16px;font-size:.92rem;color:var(--ink-soft)}
+details .a p{margin:0 0 8px}
+details .a p:last-child{margin:0}
+details[open]{background:#fff}
+.src{list-style:none;padding:0;margin:0;font-size:.86rem}
+.src li{padding:9px 0;border-bottom:1px dashed var(--line);color:var(--ink-soft)}
+.src li:last-child{border-bottom:none}
+.src a{word-break:break-word}
+.src .what{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.foot{color:var(--muted);font-size:.8rem;padding:26px 0 40px;text-align:center;line-height:1.7}
+.notice{background:var(--amber-soft);border:1px solid #f3dcb4;border-radius:12px;padding:12px 14px;font-size:.85rem;color:#6b4a12;margin-top:16px}
+
+/* ---------- guide banner ---------- */
+.promo{background:linear-gradient(180deg,#f5fdfa,#ffffff);border-color:#bfe9df;border-left:4px solid var(--teal)}
+.promo .eyebrow{margin-bottom:4px}
+.promo-lede{margin:6px 0 0;font-size:.94rem;color:var(--ink-soft);max-width:64ch}
+.promo-lede strong{color:var(--ink)}
+.promo-buy{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px;padding-top:14px;border-top:1px dashed #cfe9e2}
+.btn-buy{
+  display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:999px;
+  padding:11px 20px;font-size:.95rem;font-weight:700;line-height:1.25;white-space:nowrap;
+  transition:background .15s;
+}
+.btn-buy:hover{background:#0f6b63;border-bottom:none;color:#fff}
+.btn-buy .arrow{font-weight:600;opacity:.8;margin-left:2px}
+.promo-note{font-size:.86rem;color:var(--muted);line-height:1.45}
+.promo-note strong{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.promo-note-when::before{content:" · "}
+@media (max-width:560px){.promo-note-when{display:block}.promo-note-when::before{content:none}}
+.promo-alt{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink-soft)}
+.promo-alt-label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.promo-alt-link{font-weight:700;color:var(--accent);border-bottom:1px solid rgba(13,59,79,.28)}
+.promo-alt-link:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.promo-alt-meta{color:var(--muted);font-size:.82rem;white-space:nowrap}
+.promo-alt-desc{display:block;color:var(--muted);font-size:.84rem;line-height:1.5;margin-top:3px}
+.promo-alt + .promo-alt{margin-top:12px;padding-top:12px}
+@media (max-width:560px){
+  .promo-buy{gap:10px}
+  .btn-buy{width:100%;text-align:center;padding:13px 18px}
+  .promo-note{font-size:.83rem}
+  .promo-alt-link{display:block;width:fit-content}
+  .promo-alt-meta{display:block;white-space:normal;margin-top:2px}
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media (max-width:560px){
+  table.break, table.break tbody{display:block}
+  table.break tr{display:block;padding:10px 0;border-bottom:1px dashed var(--line)}
+  table.break th, table.break td{display:block;padding:0;border:none}
+  table.break td.num{text-align:left;margin-top:3px;font-size:1.02rem;font-weight:700;color:var(--ink)}
+  table.break tbody tr:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> Korea Field · Travel Tools</div>
+    <h1>Korea Tax Refund &amp; Shopping Calculator</h1>
+    <p class="lede">Prices in Korea already include 10% VAT. Some of it comes back before you fly home — but only inside tight limits. Put one receipt in below and see what you actually get.</p>
+    <p class="head-link"><a href="../">Also free: Korea Transit Pass &amp; Trip Budget Calculator →</a></p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap pull">
+
+    <!-- ================= 1. INPUTS ================= -->
+    <section class="card" aria-labelledby="step1">
+      <p class="eyebrow">Step 1</p>
+      <h2 id="step1">Your shopping receipt</h2>
+      <p class="sub">One receipt is one purchase. Everything updates as you type.</p>
+
+      <div class="ctrl-grid">
+        <div class="field">
+          <div class="field-head">
+            <label for="amount">Total on one receipt (KRW, VAT included)</label>
+            <span class="value-chip" id="amountOut">₩100,000</span>
+          </div>
+          <div class="amt-wrap">
+            <span class="cur" aria-hidden="true">₩</span>
+            <input class="amt" id="amount" type="number" inputmode="numeric" min="0" step="1000" value="100000" aria-describedby="amountHint">
+          </div>
+          <div class="chips" role="group" aria-label="Common receipt totals">
+            <button class="chip" type="button" data-amt="30000">₩30,000</button>
+            <button class="chip" type="button" data-amt="100000" aria-pressed="true">₩100,000</button>
+            <button class="chip" type="button" data-amt="300000">₩300,000</button>
+            <button class="chip" type="button" data-amt="1200000">₩1,200,000</button>
+          </div>
+          <p class="hint" id="amountHint">What the counter printed, tax included. Two receipts from the same shop cannot be added together.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="count">Shopping receipts at this amount</label>
+            <span class="value-chip" id="countOut">1 receipt</span>
+          </div>
+          <input type="range" id="count" min="1" max="10" step="1" value="1" aria-describedby="countScale">
+          <div class="scale" id="countScale"><span>1</span><span>10</span></div>
+          <p class="hint">Count the tax-free purchases you plan for this trip, all at the amount above.</p>
+
+          <div class="field-head" style="margin-top:16px"><span class="lab" id="passLab">Passport at the counter</span></div>
+          <div class="pills" role="radiogroup" aria-labelledby="passLab">
+            <label class="pill"><input type="radio" name="passport" value="yes" checked><span>Yes, with me</span></label>
+            <label class="pill"><input type="radio" name="passport" value="no"><span>No / left behind</span></label>
+          </div>
+          <p class="hint">The refund runs on your passport number. Photos and copies are not accepted.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. RESULT ================= -->
+    <section class="card" aria-labelledby="step2">
+      <p class="eyebrow">Step 2</p>
+      <h2 id="step2">What comes back</h2>
+      <p class="sub">Refund ranges, not promises: the shop's refund company sets the exact amount.</p>
+
+      <div class="verdict" id="verdict" data-tone="good" aria-live="polite">
+        <span class="badge" id="verdictBadge">Immediate refund</span>
+        <p id="verdictText"><strong>Yes — take the tax off at the counter.</strong></p>
+      </div>
+
+      <div class="res">
+        <div>
+          <p class="per">Estimated refund on these receipts</p>
+          <p class="big" id="refundRange">₩0<span class="dash">–</span>₩0</p>
+          <p class="big-usd" id="refundUsd">≈ $0 – $0</p>
+          <div class="pill-line"><span id="refundPct">≈ 0% of what you paid</span></div>
+          <p class="hint" id="refundOne">One receipt: ₩0 – ₩0.</p>
+          <p class="hint" id="vatLine">VAT inside one receipt: —</p>
+
+          <div class="cap">
+            <div class="cap-head">
+              <span>Immediate-refund total</span>
+              <span><b id="capUsed">₩0</b> of ₩5,000,000</span>
+            </div>
+            <div class="cap-track" aria-hidden="true"><div class="cap-fill" id="capBar"></div></div>
+            <p class="cap-foot" id="capFoot">—</p>
+            <div class="rate-row">
+              <label for="rate">₩ per US$1</label>
+              <input type="number" id="rate" value="1340" min="500" max="3000" step="1" inputmode="numeric">
+              <span id="rateNote">Reference ₩1,340 = $1 · Seoul FX close, 15 Dec 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <table class="break">
+            <caption class="sr-only">Refund breakdown in Korean won</caption>
+            <tbody>
+              <tr><th>Paid in the shops <span class="muted" id="bPaidNote">—</span></th><td class="num" id="bPaid">₩0</td></tr>
+              <tr><th>Back at the counter <span class="muted" id="bNowNote">—</span></th><td class="num" id="bNow">₩0</td></tr>
+              <tr><th>Back later at the airport <span class="muted" id="bLaterNote">—</span></th><td class="num" id="bLater">₩0</td></tr>
+              <tr><th>Net shopping spend <span class="muted">after the refund</span></th><td class="num" id="bNet">₩0</td></tr>
+            </tbody>
+          </table>
+
+          <div class="say">
+            <span aria-hidden="true" id="sayIcon">🗣️</span>
+            <span id="sayText">At the counter: hand over your passport and say <b>“Tax refund, please.”</b></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEOUL GUIDE ================= -->
+    <section class="card promo" aria-labelledby="guide">
+      <p class="eyebrow">Where to spend it</p>
+      <h2 id="guide">The shopping half of your Seoul trip</h2>
+      <p class="promo-lede"><strong>Seoul K-Beauty, Food &amp; Hotspots Insider Guide 2026</strong> is the plan this calculator fits into: which beauty aisles and markets are worth the luggage space, the tax-refund limits written out for the counter, and an hour-by-hour route through Bukchon, Gyeongbokgung and the food streets — 12 pages, PDF, updated for 2026.</p>
+      <div class="promo-buy">
+        <a class="btn-buy" href="https://4086032999920.gumroad.com/l/seoul-kbeauty-hotspots-guide-2026" target="_blank" rel="noopener">Get the Seoul guide<span class="arrow" aria-hidden="true">↗</span></a>
+        <span class="promo-note"><strong>$7</strong> · PDF, instant download<span class="promo-note-when">Refund rules checked 16 Dec 2026</span></span>
+      </div>
+      <div class="promo-alt">
+        <span class="promo-alt-label">From Korea Field</span>
+        <a class="promo-alt-link" href="https://4086032999920.gumroad.com/l/korea-transit-planner-2026" target="_blank" rel="noopener">Korea Smart Transit &amp; Trip Budget Planner 2026</a>
+        <span class="promo-alt-meta">11-page PDF · $7</span>
+        <span class="promo-alt-desc">Every 2026 fare on one page, printable budget sheets and a before-you-fly checklist — the transport side of the same trip.</span>
+      </div>
+      <div class="promo-alt">
+        <span class="promo-alt-label">Free on this site</span>
+        <a class="promo-alt-link" href="../">Korea Transit Pass &amp; Trip Budget Calculator</a>
+        <span class="promo-alt-meta">Free · no sign-up</span>
+        <span class="promo-alt-desc">T-money or the Climate Card, the airport train, and your daily budget in won and dollars.</span>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="card" aria-labelledby="how">
+      <h2 id="how">How the numbers are worked out</h2>
+      <p class="sub">Rules as they stand on 16 December 2026, from the presidential decree and the Korea Tourism Organization's guide.</p>
+      <ul class="assume">
+        <li><strong>One receipt, one refund.</strong> The ₩15,000 minimum and the refund bands apply per transaction. Two ₩9,000 receipts from the same shop are not added together, and a ₩14,900 receipt gets nothing. If you are buying several small things in one shop, pay once.</li>
+        <li><strong>Immediate refund at the counter:</strong> a single receipt must be <strong>₩15,000 or more and under ₩1,000,000</strong>, and the total you take this way during the whole stay must stay <strong>at or under ₩5,000,000</strong>. Exactly ₩1,000,000 does not qualify — the law says under one million.</li>
+        <li><strong>Over the cap:</strong> pay the full price, keep the refund voucher, and claim at the airport refund desk or kiosk after customs, or at a downtown refund counter before you fly (a downtown counter takes receipts up to ₩6,000,000 each; the airport has no receipt limit).</li>
+        <li><strong>Why 10% does not come back:</strong> the VAT inside a tax-inclusive price is about 9.09% (price ÷ 11), and the refund company keeps a fee. Published refund tables hand back roughly 70–90% of that VAT, which is <strong>about 6.4–8.2% of the receipt</strong>. A ₩100,000 receipt usually comes back at around ₩7,000.</li>
+        <li><strong>Small receipts are worth less.</strong> Operators use fixed bands, so the percentage dips and rises with the amount. ₩15,000–₩29,999 typically returns about ₩1,000; from about ₩1,000,000 the rate sits near the top of the range.</li>
+        <li><strong>Who qualifies:</strong> visitors staying under six months with no Korean income, and overseas Koreans who have lived abroad two years or more and stay under three months. Diplomats, US Forces Korea personnel and anyone working in Korea do not qualify, and purchases under a company name or through an agent are excluded.</li>
+        <li><strong>What qualifies:</strong> goods you carry out unused and unopened within three months of purchase. Duty-free goods, items already opened or used, and services customs cannot check (cooked food, massages) are out. Meals, transport and most hotel bills are not refundable.</li>
+        <li><strong>The ranges above</strong> are arithmetic from those rates, not a quote from any one refund company. Your slip is the final number.</li>
+      </ul>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="card" aria-labelledby="faq">
+      <h2 id="faq">Questions shoppers ask</h2>
+
+      <details>
+        <summary>Do I really get 10% back?</summary>
+        <div class="a">
+          <p>No. The 10% VAT sits inside the price you paid, so it is about 9.09% of the receipt, and the refund company takes a fee out of that. In practice you get about 6–8% of what you spent: a ₩100,000 receipt is commonly around ₩7,000.</p>
+          <p>The exact amount follows the refund company's printed table by price band. Global Blue, Global Tax Free, Easy Tax Refund and the others can differ by a few hundred to a few thousand won on the same receipt.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Can I combine two receipts from the same shop?</summary>
+        <div class="a">
+          <p>No. The minimum and the refund bands are per transaction, so a ₩9,000 and a ₩9,000 purchase in the same shop get nothing, while a single ₩18,000 payment qualifies.</p>
+          <p>Two separate payments at one counter are two transactions. If you are close to ₩15,000, put everything in one basket.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>My purchase is over ₩1,000,000 — what now?</summary>
+        <div class="a">
+          <p>The shop cannot deduct the tax at the counter. Pay in full, ask for the refund voucher, and claim it at the airport on your way out, after the customs check, at a staffed desk or a self-service kiosk. Downtown refund counters can also pay it before you fly, for receipts up to ₩6,000,000.</p>
+          <p>Either way, keep the goods unopened and with you until the refund is settled — customs can ask to see them.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Do I need the goods with me at the airport?</summary>
+        <div class="a">
+          <p>Yes, for anything you claim on the way out. You present the goods, the refund voucher and your passport to customs, then get the money at the desk or kiosk. If you checked the bag already, go to the customs desk before security, not after.</p>
+          <p>If you took the immediate refund in the shop, there is usually nothing to do at the airport — some refund companies still ask you to show the goods and the slip to customs, so keep them in reach.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Does Olive Young do immediate refunds?</summary>
+        <div class="a">
+          <p>Many branches do, especially in Myeongdong, Hongdae and other tourist areas, and so do most department stores and a growing number of convenience stores. It is per branch, not per chain.</p>
+          <p>Look for the “Tax Free” or “Immediate Refund” sticker at the door or the counter, or just ask before you pay. Staff scan your passport and the tax comes off the total on the spot.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= SOURCES ================= -->
+    <section class="card" aria-labelledby="src">
+      <h2 id="src">Official sources</h2>
+      <p class="sub">Checked 16 December 2026. Limits change — open the source before you rely on a number.</p>
+      <ul class="src">
+        <li><a href="https://www.law.go.kr/법령/외국인관광객등에대한부가가치세및개별소비세특례규정" target="_blank" rel="noopener nofollow">Korean Law Information Center — Enforcement Decree on VAT and Individual Consumption Tax for Foreign Tourists (Presidential Decree No. 35947)</a><span class="what">Article 6: immediate refund where one transaction is under ₩1,000,000 and the total is ₩5,000,000 or less</span></li>
+        <li><a href="https://www.law.go.kr/법령/외국인관광객등에대한부가가치세및개별소비세특례규정시행규칙" target="_blank" rel="noopener nofollow">Korean Law Information Center — Enforcement Rules, Article 2</a><span class="what">The ₩15,000 minimum per transaction (lowered from ₩30,000 on 1 January 2024)</span></li>
+        <li><a href="https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=248765" target="_blank" rel="noopener nofollow">Korea Tourism Organization — comprehensive tax refund guide</a><span class="what">Immediate, downtown, airport, mailbox and mobile refund rules; eligibility and exclusions</span></li>
+        <li><a href="http://m.app.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140736" target="_blank" rel="noopener nofollow">Korea Tourism Organization — duty free &amp; tax refund explained</a><span class="what">₩6,000,000 per receipt at downtown counters, no limit at the airport, unopened-goods rule</span></li>
+        <li><a href="https://web.gtfetrs.com/zksi?lang=ko" target="_blank" rel="noopener nofollow">Global Tax Free — refund table and immediate-refund conditions</a><span class="what">Band-by-band refund amounts by receipt total; one of several refund operators</span></li>
+      </ul>
+      <p class="foot" style="padding-bottom:0">Korea Field is an independent travel guide. We are not the Korea Customs Service, the Korea Tourism Organization or a tax refund company, and no one paid for a place on this page. Refund amounts are estimates — the slip from the shop is the amount you get.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="wrap foot">
+  © 2026 Korea Field · Travel Tools
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Korea Tax Refund & Shopping Calculator",
+      "url": "https://qjfjwl2156.github.io/korea-transit-calculator/tax-refund/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "description": "Estimate Korea's tax refund on a shopping receipt and check the immediate-refund limits: ₩15,000 minimum per receipt, under ₩1,000,000 per receipt, ₩5,000,000 per trip.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Korea Field", "url": "https://qjfjwl2156.github.io/korea-transit-calculator/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I really get 10% back as a tax refund in Korea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The 10% VAT is already inside the price, so it is about 9.09% of the receipt, and the refund company keeps a fee. In practice a refund comes to about 6–8% of what you spent: a ₩100,000 receipt is commonly around ₩7,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I combine two receipts from the same shop for a tax refund?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The ₩15,000 minimum and the refund bands apply per transaction. Two ₩9,000 payments in the same shop get nothing, while a single ₩18,000 payment qualifies, so put your basket through once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if my purchase is over ₩1,000,000?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The shop cannot deduct the tax at the counter. Pay in full, keep the refund voucher, and claim it at the airport after the customs check, or at a downtown refund counter before you fly (receipts up to ₩6,000,000). Goods must stay unopened and leave with you within three months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need the goods with me at the airport to claim the refund?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You show the goods, the refund voucher and your passport to customs before security, then collect the money at the desk or kiosk. With an immediate refund taken in the shop there is usually nothing to do at the airport, but some refund companies still ask to see the goods and the slip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do Olive Young stores give immediate tax refunds?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many branches do, especially in Myeongdong, Hongdae and other tourist areas, as do most department stores and a growing number of convenience stores. It is per branch, so look for the Tax Free or Immediate Refund sticker and ask before you pay."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---- rules checked 16 Dec 2026 ---- */
+  var MIN = 15000;          // per receipt, enforcement rules art. 2
+  var PER_CAP = 1000000;    // per receipt, exclusive
+  var TRIP_CAP = 5000000;   // per stay, inclusive
+  var FEE_LOW = 0.70;       // share of the VAT a refund table commonly returns
+  var FEE_HIGH = 0.90;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) { return '₩' + Math.round(n).toLocaleString('en-US'); };
+  var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  var r100 = function (n) { return Math.round(n / 100) * 100; };
+
+  function refundRange(a) {
+    var vat = a / 11;
+    return [r100(vat * FEE_LOW), r100(vat * FEE_HIGH)];
+  }
+
+  function readState() {
+    var amt = parseFloat($('amount').value);
+    if (!isFinite(amt) || amt < 0) amt = 0;
+    amt = Math.round(amt);
+    var pass = document.querySelector('input[name="passport"]:checked');
+    var rate = parseFloat($('rate').value);
+    if (!isFinite(rate) || rate < 100) rate = 1340;
+    return {
+      amount: amt,
+      count: parseInt($('count').value, 10),
+      passport: !pass || pass.value === 'yes',
+      rate: rate
+    };
+  }
+
+  function setChip(amount) {
+    var chips = document.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', String(Number(chips[i].dataset.amt) === amount));
+    }
+  }
+
+  function render() {
+    var s = readState();
+    var A = s.amount, N = s.count, total = A * N;
+
+    /* ---------- labels ---------- */
+    $('countOut').textContent = N + (N === 1 ? ' receipt' : ' receipts');
+    $('amountOut').textContent = won(A);
+    setChip(A);
+
+    /* ---------- eligibility ---------- */
+    var overMinimum = A >= MIN;
+    var underPerCap = A > 0 && A < PER_CAP;
+    var nNow = 0;
+    if (s.passport && overMinimum && underPerCap) {
+      var fits = A > 0 ? Math.floor(TRIP_CAP / A) : 0;
+      nNow = Math.min(N, fits);
+    }
+    var nLater = (s.passport && overMinimum) ? (N - nNow) : 0;
+    var nowTotal = nNow * A;
+    var laterTotal = nLater * A;
+
+    var one = refundRange(A);
+    var low = one[0] * (s.passport && overMinimum ? N : 0);
+    var high = one[1] * (s.passport && overMinimum ? N : 0);
+    var nowLow = one[0] * nNow, nowHigh = one[1] * nNow;
+    var laterLow = one[0] * nLater, laterHigh = one[1] * nLater;
+
+    var pctLow = total > 0 ? (low / total) * 100 : 0;
+    var pctHigh = total > 0 ? (high / total) * 100 : 0;
+
+    /* ---------- verdict ---------- */
+    var v = $('verdict'), badge = $('verdictBadge'), text = $('verdictText');
+    if (A <= 0) {
+      v.dataset.tone = 'even';
+      badge.textContent = 'Waiting';
+      text.innerHTML = '<strong>Type the total on one receipt.</strong> The result appears as you type.';
+    } else if (!s.passport) {
+      v.dataset.tone = 'warn';
+      badge.textContent = 'No passport';
+      text.innerHTML = '<strong>No passport, no refund.</strong> Both the counter refund and the airport claim run on the passport number, and copies or phone photos are not accepted — go back for it.';
+    } else if (!overMinimum) {
+      v.dataset.tone = 'warn';
+      badge.textContent = 'Under ₩15,000';
+      text.innerHTML = '<strong>This receipt gets nothing back.</strong> The minimum is ₩15,000 per transaction, so a ' + won(A) + ' receipt is outside the scheme. Combine the items into one payment, or add something small to cross the line.';
+    } else if (!underPerCap) {
+      v.dataset.tone = 'warn';
+      badge.textContent = 'Airport claim';
+      text.innerHTML = '<strong>Too big for the counter — claim it at the airport.</strong> ' + won(A) + ' is at or over the ₩1,000,000 per-receipt limit, so pay in full, keep the refund voucher and collect it at the airport desk or a downtown counter.';
+    } else if (nLater > 0) {
+      v.dataset.tone = 'warn';
+      badge.textContent = 'Split';
+      text.innerHTML = '<strong>Part at the counter, part at the airport.</strong> ' + won(nowTotal) + ' of these receipts fits inside the ₩5,000,000 trip limit; the remaining ' + won(laterTotal) + ' has to be claimed on the way out.';
+    } else {
+      v.dataset.tone = 'good';
+      badge.textContent = 'Immediate refund';
+      text.innerHTML = '<strong>Yes — take the tax off at the counter.</strong> ' + won(A) + ' clears the ₩15,000 minimum and stays under the ₩1,000,000 per-receipt cap, so show your passport and pay less on the spot.';
+    }
+
+    /* ---------- headline numbers ---------- */
+    $('refundRange').innerHTML = won(low) + '<span class="dash">–</span>' + won(high);
+    $('refundUsd').textContent = '≈ ' + usd(low / s.rate) + ' – ' + usd(high / s.rate) + ' at the rate below';
+    $('refundPct').textContent = high > 0
+      ? '≈ ' + pctLow.toFixed(1) + '–' + pctHigh.toFixed(1) + '% of what you paid'
+      : 'No refund on this receipt';
+    $('refundOne').textContent = high > 0
+      ? 'One receipt: ' + won(one[0]) + ' – ' + won(one[1]) + '.'
+      : 'One receipt: nothing back.';
+    $('vatLine').textContent = A > 0
+      ? 'VAT inside one receipt: about ' + won(r100(A / 11)) + ' — the refund company keeps part of that.'
+      : 'VAT inside one receipt: —';
+
+    /* ---------- cap ---------- */
+    var used = Math.max(0, Math.min(nowTotal, TRIP_CAP));
+    $('capUsed').textContent = won(used);
+    var fill = $('capBar');
+    var pct = Math.min(100, (used / TRIP_CAP) * 100);
+    fill.style.width = pct + '%';
+    fill.className = 'cap-fill' + (used >= TRIP_CAP ? ' full' : '');
+    if (!s.passport) {
+      $('capFoot').textContent = 'Without your passport nothing counts toward the limit either — no refund is recorded for this shopping.';
+    } else if (!overMinimum) {
+      $('capFoot').textContent = 'Receipts under ₩15,000 do not use up the ₩5,000,000 limit.';
+    } else if (!underPerCap) {
+      $('capFoot').textContent = 'The ₩5,000,000 limit tracks counter refunds; a receipt this size is claimed on the way out instead.';
+    } else if (used >= TRIP_CAP) {
+      $('capFoot').textContent = 'The ₩5,000,000 limit for immediate refunds is used up. Anything further has to be claimed at the airport.';
+    } else {
+      $('capFoot').textContent = won(TRIP_CAP - used) + ' left of the ₩5,000,000 limit for immediate refunds on this trip.';
+    }
+
+    /* ---------- breakdown table ---------- */
+    $('bPaid').textContent = won(total);
+    $('bPaidNote').textContent = N + ' × ' + won(A) + ', VAT included';
+    $('bNow').textContent = nNow ? won(nowLow) + ' – ' + won(nowHigh) : '—';
+    $('bNowNote').textContent = nNow
+      ? nNow + (nNow === 1 ? ' receipt' : ' receipts') + ' · ' + won(nowTotal) + ' at the counter'
+      : (!s.passport ? 'needs your passport'
+        : (!overMinimum ? 'below the ₩15,000 minimum' : 'over the ₩1,000,000 per-receipt limit'));
+    $('bLater').textContent = nLater ? won(laterLow) + ' – ' + won(laterHigh) : '—';
+    $('bLaterNote').textContent = nLater
+      ? nLater + (nLater === 1 ? ' receipt' : ' receipts') + ' · ' + won(laterTotal) + ' claimed on the way out'
+      : (!s.passport ? 'needs your passport'
+        : (!overMinimum ? 'below the ₩15,000 minimum' : 'nothing left to claim'));
+    $('bNet').textContent = high > 0 ? won(total - high) + ' – ' + won(total - low) : won(total);
+
+    /* ---------- next step ---------- */
+    var say = '', icon = '🗣️';
+    if (!s.passport) {
+      say = '<b>Go back for your passport.</b> The refund runs on the passport number, and a copy or a phone photo is not enough at the counter or at the airport.';
+    } else if (!overMinimum) {
+      say = '<b>Nothing to claim yet.</b> Ask the shop to put the whole basket through as one payment — the ₩15,000 minimum is counted per transaction.';
+      icon = '🛍️';
+    } else if (nNow > 0 && nLater === 0) {
+      say = '<b>At the counter:</b> hand over your passport and say <b>“Tax refund, please.”</b> Check that the slip or the receipt carries the refund company\'s name before you leave the shop.';
+    } else if (nNow === 0) {
+      say = '<b>At the airport:</b> before security, show the customs desk the goods, the refund slip and your passport, then collect at the desk or kiosk. Keep everything unopened until then.';
+      icon = '✈️';
+    } else {
+      say = '<b>Two steps:</b> take the counter refund on ' + nNow + (nNow === 1 ? ' receipt' : ' receipts') + ', and claim the other ' + nLater + ' at the airport with the goods, the slips and your passport.';
+      icon = '🧾';
+    }
+    $('sayIcon').textContent = icon;
+    $('sayText').innerHTML = say;
+  }
+
+  /* ---------- wiring ---------- */
+  var inputs = document.querySelectorAll('#amount, #count, #rate, input[name="passport"]');
+  for (var i = 0; i < inputs.length; i++) {
+    inputs[i].addEventListener('input', render);
+    inputs[i].addEventListener('change', render);
+  }
+  var chips = document.querySelectorAll('.chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () {
+      $('amount').value = this.dataset.amt;
+      render();
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
