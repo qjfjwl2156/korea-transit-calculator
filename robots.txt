@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qjfjwl2156.github.io/korea-transit-calculator/sitemap.xml
