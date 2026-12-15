@@ -218,6 +218,8 @@ details[open]{background:#fff}
 .btn-buy .arrow{font-weight:600;opacity:.8;margin-left:2px}
 .promo-note{font-size:.86rem;color:var(--muted);line-height:1.45}
 .promo-note strong{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.promo-note-when::before{content:" · "}
+@media (max-width:560px){.promo-note-when{display:block}.promo-note-when::before{content:none}}
 .promo-alt{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink-soft)}
 .promo-alt-label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
 .promo-alt-link{font-weight:700;color:var(--accent);border-bottom:1px solid rgba(13,59,79,.28)}
@@ -407,7 +409,7 @@ details[open]{background:#fff}
       <p class="promo-lede"><strong>Korea Smart Transit &amp; Trip Budget Planner 2026</strong> puts this calculator on paper: the 30-second pass decision, every 2026 fare on one page, printable budget sheets for 3, 5 and 7 nights, a daily spend tracker and a before-you-fly checklist — 11 pages, A4, print-ready.</p>
       <div class="promo-buy">
         <a class="btn-buy" href="https://4086032999920.gumroad.com/l/korea-transit-planner-2026" target="_blank" rel="noopener">Get the planner<span class="arrow" aria-hidden="true">↗</span></a>
-        <span class="promo-note"><strong>$7</strong> · PDF, instant download · fares dated 16 Dec 2026</span>
+        <span class="promo-note"><strong>$7</strong> · PDF, instant download<span class="promo-note-when">Fares dated 16 Dec 2026</span></span>
       </div>
       <div class="promo-alt">
         <span class="promo-alt-label">Also from Korea Field</span>
