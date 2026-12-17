@@ -236,6 +236,19 @@ details[open]{background:#fff}
   .promo-alt-link{display:block;width:fit-content}
   .promo-alt-meta{display:block;white-space:normal;margin-top:2px}
 }
+
+/* --- shopping checklist promo (product #4) --- */
+.shopcheck{background:linear-gradient(180deg,#f7fbf6,#ffffff);border-color:#d9e6cf;border-left:4px solid #0d5b3f}
+.shopcheck .eyebrow{color:#0d5b3f;margin-bottom:4px}
+.shopgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.shopgrid div{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff}
+.shopgrid b{display:block;font-size:.95rem;color:var(--ink);margin-bottom:2px}
+.shopgrid .sg-k{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.shopgrid p{margin:0;font-size:.84rem;line-height:1.5;color:var(--ink-soft)}
+.shopgrid .sg-tax{display:block;margin-top:8px;font-size:.8rem;font-weight:700;color:#0d5b3f}
+.shopgrid .sg-tax.no{color:#a03a22}
+@media (max-width:720px){.shopgrid{grid-template-columns:1fr;gap:10px}}
+
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -360,6 +373,38 @@ details[open]{background:#fff}
       </div>
     </section>
 
+
+    <!-- ================= SHOPPING CHECKLIST (product #4) ================= -->
+    <section class="card shopcheck" aria-labelledby="shopcheck">
+      <p class="eyebrow">New from Korea Field · Shopping</p>
+      <h2 id="shopcheck">The three shops, on one checklist</h2>
+      <p class="promo-lede"><strong>Korea Convenience Store, Daiso &amp; Olive Young Shopping Checklist 2026</strong> takes this calculator into the shops: what to buy in each one, what it costs on a 2026 shelf, which counter refunds and which only issues a slip, the twelve-floor Daiso map at Myeongdong Station, and the 100 ml airport rule that decides what actually flies home. 16 pages, 80+ checks, $7.</p>
+      <div class="shopgrid">
+        <div>
+          <span class="sg-k">Beauty</span>
+          <b>Olive Young</b>
+          <p>Skincare, sun care, masks, hair and gifts — with the price band for every aisle.</p>
+          <span class="sg-tax">Immediate refund at most tourist stores</span>
+        </div>
+        <div>
+          <span class="sg-k">Fixed price</span>
+          <b>Daiso</b>
+          <p>Six price tiers, nothing over ₩5,000, and what is actually worth the suitcase.</p>
+          <span class="sg-tax no">Refund only at registered branches — check the door</span>
+        </div>
+        <div>
+          <span class="sg-k">Open 24h</span>
+          <b>Convenience store</b>
+          <p>Banana milk to T-money top-ups, with the prices and the 1+1 rule.</p>
+          <span class="sg-tax">Refunds at 500–800 branches per chain</span>
+        </div>
+      </div>
+      <div class="promo-buy">
+        <a class="btn-buy" href="https://4086032999920.gumroad.com/l/korea-shopping-checklist-2026" target="_blank" rel="noopener">Get the shopping checklist<span class="arrow" aria-hidden="true">↗</span></a>
+        <span class="promo-note"><strong>$7</strong> · 16-page PDF, instant download<span class="promo-note-when">Prices and refund rules checked 17 Dec 2026</span></span>
+      </div>
+    </section>
+
     <!-- ================= SEOUL GUIDE ================= -->
     <section class="card promo" aria-labelledby="guide">
       <p class="eyebrow">Where to spend it</p>
@@ -392,6 +437,12 @@ details[open]{background:#fff}
         <a class="promo-alt-link" href="https://4086032999920.gumroad.com/l/seoul-dining-allergy-cards-2026" target="_blank" rel="noopener">Seoul Dining &amp; Allergy Survival Cards 2026</a>
         <span class="promo-alt-meta">26-page PDF · $7</span>
         <span class="promo-alt-desc">The same cards offline, the 24-dish decode table, and where allergens hide in Korean cooking.</span>
+      </div>
+      <div class="promo-alt">
+        <span class="promo-alt-label">From Korea Field</span>
+        <a class="promo-alt-link" href="https://4086032999920.gumroad.com/l/korea-shopping-checklist-2026" target="_blank" rel="noopener">Korea Convenience Store, Daiso &amp; Olive Young Shopping Checklist 2026</a>
+        <span class="promo-alt-meta">16-page PDF · $7</span>
+        <span class="promo-alt-desc">The shopping side of the trip: what to buy in each shop, 2026 prices, and the Daiso twelve-floor map.</span>
       </div>
     </section>
 
