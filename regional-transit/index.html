@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seoul to Busan, Gyeongju or Jeju: KTX vs Express Bus vs Flight (2026)</title>
+<meta name="description" content="Compare the KTX, the express bus and the domestic flight from Seoul to Busan, Gyeongju and Jeju on 2026 fares, with door-to-door times, totals for your party and the local bus you need at the other end.">
+<link rel="canonical" href="https://qjfjwl2156.github.io/korea-transit-calculator/regional-transit/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Korea Field">
+<meta property="og:title" content="Seoul to Busan, Gyeongju or Jeju: train, bus or plane?">
+<meta property="og:description" content="2026 fares and times for the KTX, the express bus and the flight — plus the local bus at the other end. Free, no sign-up.">
+<meta property="og:url" content="https://qjfjwl2156.github.io/korea-transit-calculator/regional-transit/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Seoul to Busan, Gyeongju or Jeju: train, bus or plane?">
+<meta name="twitter:description" content="KTX vs express bus vs flight on 2026 fares, with the local bus at the other end.">
+<meta name="theme-color" content="#0d3b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3b4f'/%3E%3Cpath d='M16 40h32M20 40V26a12 12 0 0 1 24 0v14' fill='none' stroke='%2338d6b0' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<style>
+:root{
+  --ink:#0f2431; --ink-soft:#3d5566; --muted:#6b8093; --line:#e2e9ef; --bg:#f2f6f8;
+  --card:#fff; --accent:#0d3b4f; --teal:#12907e; --teal-soft:#e3f6f1; --amber:#b26a00;
+  --amber-soft:#fff4e0; --coral:#bf5137; --good:#0f7b57; --radius:16px;
+  --shadow:0 1px 2px rgba(15,36,49,.05), 0 10px 28px -14px rgba(15,36,49,.22);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","Noto Sans",sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(18,144,126,.35)}
+a:hover{border-bottom-color:var(--teal)}
+
+.site-head{background:linear-gradient(160deg,#0d3b4f 0%,#12556b 62%,#0f6b63 100%);color:#eaf4f6;padding:22px 0 64px;position:relative;overflow:hidden}
+.site-head::after{content:"";position:absolute;right:-90px;top:-70px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(56,214,176,.30),rgba(56,214,176,0) 68%)}
+.site-head .wrap{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8fdcc9;font-weight:600}
+.brand span.dot{width:7px;height:7px;border-radius:50%;background:#38d6b0}
+h1{font-size:clamp(1.65rem,4.6vw,2.45rem);line-height:1.2;letter-spacing:-.02em;margin:14px 0 12px;max-width:24ch}
+.lede{margin:0;max-width:62ch;color:#c7dde3;font-size:1.02rem}
+.topnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.topnav a{font-size:.82rem;color:#d6ecef;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;text-decoration:none}
+.topnav a:hover{background:rgba(255,255,255,.12);border-bottom-color:rgba(255,255,255,.28)}
+
+main{padding-bottom:40px}
+.pull{margin-top:-44px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.card + .card{margin-top:20px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
+h2{font-size:1.28rem;line-height:1.3;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:1.02rem;margin:0 0 6px}
+.sub{margin:0 0 18px;color:var(--muted);font-size:.94rem}
+
+.ctrl-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px 26px}
+@media (max-width:700px){.ctrl-grid{grid-template-columns:1fr;gap:20px}}
+.field{min-width:0}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.field label,.field .lab{font-weight:600;font-size:.95rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative;display:inline-flex}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}
+.pill span{display:inline-block;padding:8px 14px;border:1px solid #d6e2e8;border-radius:999px;background:#fbfdfe;
+  font-size:.9rem;font-weight:600;color:var(--ink-soft);cursor:pointer;line-height:1.3;transition:.15s}
+.pill input:hover + span{border-color:#b9cfd8}
+.pill input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill input:focus-visible + span{outline:2px solid var(--teal);outline-offset:2px}
+.hint{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:38px;height:38px;border-radius:10px;border:1px solid #d6e2e8;background:#fbfdfe;font-size:1.1rem;font-weight:700;color:var(--accent);cursor:pointer}
+.stepper button:hover{background:#eef6f7}
+.stepper button:disabled{opacity:.4;cursor:not-allowed}
+.stepper output{font-size:1.15rem;font-weight:800;min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+
+.verdict{display:flex;align-items:center;gap:14px;border-radius:14px;padding:14px 16px;margin:18px 0 18px;
+  background:var(--teal-soft);border:1px solid #bfe9df}
+.verdict .badge{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--teal);padding:5px 10px;border-radius:8px}
+.verdict p{margin:0;font-size:.98rem}
+.verdict strong{font-size:1.05rem}
+@media (max-width:560px){.verdict{flex-direction:column;align-items:flex-start;gap:8px}}
+
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.compare{grid-template-columns:1fr}}
+.pass{border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;background:#fcfdfe;min-width:0;display:flex;flex-direction:column}
+.pass.win{border-color:#9fdecb;background:linear-gradient(180deg,#f4fdfa,#fcfdfe)}
+.pass.off{opacity:.72}
+.pass-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pass h3{font-size:.95rem;color:var(--ink-soft);font-weight:700;letter-spacing:.01em;flex:1 1 auto;min-width:0}
+.tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:#e6edf2;color:#4b6273;white-space:nowrap}
+.pass.win .tag{background:var(--good);color:#fff}
+.amount{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.amount small{font-size:.85rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.per{font-size:.85rem;color:var(--muted);margin:2px 0 0}
+.pass ul{margin:10px 0 0;padding-left:0;list-style:none;font-size:.84rem;color:var(--ink-soft)}
+.pass li{position:relative;padding-left:14px;margin:3px 0}
+.pass li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#a9c2cd}
+.pass .note{margin-top:auto;padding-top:10px;font-size:.8rem;color:var(--muted);line-height:1.45}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+table.grid{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+table.grid th,table.grid td{text-align:left;padding:9px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+table.grid th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+table.grid td.num,table.grid th.num{text-align:right;white-space:nowrap}
+table.grid tr:last-child td{border-bottom:none}
+table.grid .muted{display:block;color:var(--muted);font-size:.78rem}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){
+  table.grid thead{display:none}
+  table.grid tbody tr{display:grid;grid-template-columns:1fr auto;gap:1px 12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+  table.grid tbody td{border:none;padding:0;width:auto!important;text-align:left}
+  table.grid td:nth-child(1){grid-column:1;grid-row:1;font-weight:700}
+  table.grid td:nth-child(2){grid-column:1;grid-row:2;font-size:.82rem;color:var(--ink-soft)}
+  table.grid td:nth-child(3){grid-column:2;grid-row:1;text-align:right;font-weight:700;white-space:nowrap}
+  table.grid td:nth-child(4){grid-column:2;grid-row:2;text-align:right;font-size:.82rem;color:var(--muted);white-space:nowrap}
+  table.grid .muted{font-size:.76rem}
+}
+
+.cheat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:760px){.cheat{grid-template-columns:1fr}}
+.cheat div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fcfdfe}
+.cheat h3{font-size:.92rem;color:var(--accent)}
+.cheat p{margin:0;font-size:.86rem;color:var(--ink-soft)}
+.cheat b{font-variant-numeric:tabular-nums}
+
+.changes{list-style:none;padding:0;margin:0;font-size:.9rem;color:var(--ink-soft)}
+.changes li{padding:9px 0;border-bottom:1px dashed var(--line)}
+.changes li:last-child{border-bottom:none}
+.changes b{color:var(--ink)}
+
+.promo{border:1px solid #cfe6e2;background:linear-gradient(135deg,#0d3b4f,#12625e 70%,#13746c);color:#fff;border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.promo .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8fdcc9;font-weight:800}
+.promo h2{color:#fff;font-size:1.35rem;margin:6px 0 6px}
+.promo p{color:#d5e9ea;font-size:.92rem;margin:0 0 14px;max-width:60ch}
+.promo .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-block;background:#f6c98a;color:#3a1b06;font-weight:800;border-radius:10px;padding:10px 16px;text-decoration:none;border:none;font-size:.95rem}
+.btn:hover{background:#ffd9a0}
+.btn.ghost{background:transparent;color:#d5e9ea;border:1px solid rgba(255,255,255,.35);font-weight:600}
+
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:760px){.tools{grid-template-columns:1fr}}
+.tools a{display:block;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fcfdfe;text-decoration:none;border-bottom-width:1px}
+.tools b{display:block;color:var(--ink);font-size:.95rem}
+.tools span{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+
+.foot{padding:26px 0 42px;color:var(--muted);font-size:.8rem;line-height:1.5}
+.foot p{margin:0 0 6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> Korea Field · Travel tools</div>
+    <h1>Seoul to Busan, Gyeongju or Jeju: train, bus or plane?</h1>
+    <p class="lede">The KTX is faster, the express bus is cheaper, the flight is the only way to Jeju. Pick a destination and a party size, and see what 2026 actually costs — including the local bus at the other end.</p>
+    <nav class="topnav" aria-label="Tools">
+      <a href="../">Transit pass &amp; budget calculator</a>
+      <a href="../tax-refund/">Tax refund calculator</a>
+      <a href="../allergy-cards/">Allergy &amp; diet cards</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="card pull">
+      <div class="ctrl-grid">
+        <div class="field">
+          <div class="field-head"><span class="lab" id="dest-label">Where are you going?</span></div>
+          <div class="pills" role="radiogroup" aria-labelledby="dest-label">
+            <label class="pill"><input type="radio" name="dest" value="busan" checked><span>Busan · 부산</span></label>
+            <label class="pill"><input type="radio" name="dest" value="gyeongju"><span>Gyeongju · 경주</span></label>
+            <label class="pill"><input type="radio" name="dest" value="jeju"><span>Jeju · 제주</span></label>
+          </div>
+          <p class="hint" id="dest-hint">Seoul Station to Busan Station, about 2h 20m on the KTX.</p>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="pax-out">Travelling</label></div>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="One fewer traveller">−</button>
+            <output id="pax-out" for="minus plus">1</output>
+            <button type="button" id="plus" aria-label="One more traveller">+</button>
+            <span class="hint" style="margin:0">adult(s)</span>
+          </div>
+          <p class="hint">Fares are per adult, one way. Children 6–12 usually pay half on rail; under 6 free with an adult.</p>
+        </div>
+      </div>
+
+      <div class="verdict" id="verdict" data-tone="teal">
+        <span class="badge" id="verdict-badge">Fastest &amp; simplest</span>
+        <p id="verdict-text"><strong>KTX</strong> — 2h 20m and 54,400 won each. The bus is cheaper by 25,300 won and slower by 1h 40m.</p>
+      </div>
+
+      <div class="compare" id="compare"><!-- cards injected --></div>
+
+      <p class="hint" style="margin-top:14px">Times are the scheduled journey, not door to door. Add about 25 minutes for station access, 15 for a bus terminal, and 2 hours for a flight (check-in, security, baggage). Fares checked December 2026.</p>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">The whole map</p>
+      <h2>Every leg this book covers</h2>
+      <p class="sub">Standard class, one adult, one way. These are the 2026 fares the guide was built on.</p>
+      <div class="table-scroll">
+        <table class="grid">
+          <thead><tr><th>Journey</th><th>Mode</th><th class="num">Time</th><th class="num">Fare (KRW)</th></tr></thead>
+          <tbody>
+            <tr><td>Seoul → Busan</td><td>KTX<span class="muted">Seoul Station → Busan Station</span></td><td class="num">2h 18m–2h 45m</td><td class="num">54,400</td></tr>
+            <tr><td>Seoul → Busan</td><td>Express bus<span class="muted">Seoul Express Bus Terminal → Busan Nopo</span></td><td class="num">4h 00m</td><td class="num">29,100</td></tr>
+            <tr><td>Seoul → Gyeongju</td><td>KTX<span class="muted">Seoul Station → Gyeongju (ex-Singyeongju)</span></td><td class="num">1h 57m–2h 50m</td><td class="num">44,500</td></tr>
+            <tr><td>Seoul → Gyeongju</td><td>Express bus<span class="muted">Most departures are premium class</span></td><td class="num">3h 30m</td><td class="num">24,700–38,200</td></tr>
+            <tr><td>Gyeongju → Busan</td><td>KTX<span class="muted">The best-value leg in Korea</span></td><td class="num">27–34 min</td><td class="num">10,100</td></tr>
+            <tr><td>Seoul → Jeju</td><td>Flight<span class="muted">Gimpo → Jeju, 100+ a day</span></td><td class="num">1h 15m</td><td class="num">from 51,400</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">KTX fares dropped on 1 September 2026 when KTX and SRT merged: Seoul–Busan went from 59,800 to 54,400. Bus fares rose 9% on 1 October 2026.</p>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">At the other end</p>
+      <h2>The local bus you will actually need</h2>
+      <p class="sub">Every option above ends with a city bus or metro. These are the 2026 fares.</p>
+      <div class="cheat">
+        <div>
+          <h3>Busan · 부산</h3>
+          <p>Metro <b>1,600</b> won for one zone, <b>1,800</b> beyond 10 km. City bus <b>1,550</b> on card. Transfers free within 30 minutes, twice.</p>
+        </div>
+        <div>
+          <h3>Gyeongju · 경주</h3>
+          <p>City bus <b>1,450</b> on card (1,500 cash). From the KTX station, bus <b>700 / 710 / 711</b> takes about 40 minutes into town.</p>
+        </div>
+        <div>
+          <h3>Jeju · 제주</h3>
+          <p>No subway. City bus <b>1,150</b> flat, express <b>2,000–3,000</b> by distance. Cashless since October 2024 — you need a T-money card.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">2026</p>
+      <h2>Four things that changed</h2>
+      <ul class="changes">
+        <li><b>KTX and SRT merged on 1 September.</b> SRT is gone as a brand; Suseo trains now run as KTX and fares dropped to the old SRT level.</li>
+        <li><b>Express bus fares rose 9% on 1 October.</b> Seoul–Busan standard is 29,100 won, the first rise since 2023.</li>
+        <li><b>Gyeongju station is still 20 km out.</b> The name changed, the distance did not. Budget 40 minutes by bus or 25 by taxi.</li>
+        <li><b>Jeju buses take no cash.</b> Since 1 October 2024 every route is card or QR only.</li>
+      </ul>
+    </section>
+
+    <section class="promo">
+      <p class="k">KoreaField · Field guide no. 5</p>
+      <h2>Busan, Gyeongju &amp; Jeju Without a Car 2026</h2>
+      <p>31 pages: every 2026 fare, how to book a KTX from abroad, the Visit Busan Pass priced honestly, Gyeongju's 20-km gap, Jeju's four-colour buses, a seven-day route and the bill. PDF, A4.</p>
+      <div class="row">
+        <a class="btn" href="https://4086032999920.gumroad.com/l/busan-gyeongju-jeju-without-car-2026" target="_blank" rel="noopener">Get the guide · $9</a>
+        <a class="btn ghost" href="../">Free transit calculator</a>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <p class="eyebrow">Free tools</p>
+      <h2>Keep going</h2>
+      <div class="tools">
+        <a href="../"><b>Transit pass &amp; budget calculator</b><span>T-money vs the Climate Card, and a daily trip budget</span></a>
+        <a href="../tax-refund/"><b>Korea tax refund calculator</b><span>What you get back at the airport, 2026 rules</span></a>
+        <a href="../allergy-cards/"><b>Korean allergy &amp; diet cards</b><span>Hold your phone up in a restaurant</span></a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p><strong>KoreaField</strong> — independent travel tools for Korea. Fares from Korail, KOBUS and the Ministry of Land, Infrastructure and Transport (TAGO), checked December 2026.</p>
+      <p>This is a planning tool, not a booking system. Prices and timetables change; the operator's own screen on the day of travel is the final word.</p>
+    </footer>
+  </div>
+</main>
+
+<script>
+(function(){
+  var DEST = {
+    busan: {
+      name: 'Busan',
+      hint: 'Seoul Station to Busan Station, about 2h 20m on the KTX.',
+      modes: [
+        {id:'ktx', label:'KTX', fare:54400, time:140, timeText:'2h 20m', tag:'Fastest',
+         notes:['Seoul Station → Busan Station','76 trains a day','Standard class, 2026 fare'],
+         when:'Best for almost every trip.'},
+        {id:'bus', label:'Express bus', fare:29100, time:240, timeText:'4h 00m', tag:'Cheapest',
+         notes:['Seoul Express Bus Terminal → Busan Nopo','Premium seat 43,300 won','Traffic can add an hour'],
+         when:'Best if the 50,000 won saved for two matters more than four hours.'},
+        {id:'fly', label:'Flight', fare:null, time:null, timeText:'about 1h in the air', tag:'Not worth it',
+         notes:['Gimpo → Gimhae, then light rail + metro','Fare varies by carrier and date','Airport time usually erases the gain'],
+         when:'Only if you are connecting to a flight, not for the city.'}
+      ]
+    },
+    gyeongju: {
+      name: 'Gyeongju',
+      hint: 'Seoul Station to Gyeongju, about 2h 10m — then 40 minutes by bus into town.',
+      modes: [
+        {id:'ktx', label:'KTX', fare:44500, time:130, timeText:'2h 10m', tag:'Fastest',
+         notes:['Seoul Station → Gyeongju (ex-Singyeongju)','Station is 20 km from the old town','Add 40 min by bus 700/710/711'],
+         when:'Best for almost every trip.'},
+        {id:'bus', label:'Express bus', fare:24700, time:210, timeText:'3h 30m', tag:'Cheapest',
+         notes:['Seoul Express Bus Terminal → Gyeongju','Only one standard departure a day','Most departures are 36,700–38,200'],
+         when:'Best if you can catch the 17:10 standard bus.'},
+        {id:'fly', label:'Flight', fare:null, time:null, timeText:'no airport', tag:'No option',
+         notes:['No airport serves Gyeongju','The nearest is Busan Gimhae, 1h 20m away by road','Train or bus only'],
+         when:'Not an option for this destination.'}
+      ]
+    },
+    jeju: {
+      name: 'Jeju',
+      hint: 'Gimpo to Jeju, about 1h 15m gate to gate — and no train or bus alternative.',
+      modes: [
+        {id:'fly', label:'Flight', fare:51400, time:75, timeText:'1h 15m', tag:'Only option',
+         notes:['Gimpo → Jeju, 100+ flights a day','Published fare from 51,400 won','Sale fares are often lower midweek'],
+         when:'The only sensible way to Jeju.'},
+        {id:'ktx', label:'KTX + ferry', fare:null, time:null, timeText:'most of a day', tag:'Not practical',
+         notes:['Train to Mokpo or Wando, then a ferry','Takes most of a day','Weather can cancel the ferry'],
+         when:'Only if you are already in the south-west.'},
+        {id:'bus', label:'Express bus', fare:null, time:null, timeText:'no road link', tag:'No option',
+         notes:['Jeju is an island','No bridge, no bus','Cars and buses ship by ferry, foot passengers by air'],
+         when:'Not an option for this destination.'}
+      ]
+    }
+  };
+
+  var state = { dest: 'busan', pax: 1 };
+  var compare = document.getElementById('compare');
+  var verdict = document.getElementById('verdict');
+  var vBadge = document.getElementById('verdict-badge');
+  var vText = document.getElementById('verdict-text');
+  var hint = document.getElementById('dest-hint');
+  var paxOut = document.getElementById('pax-out');
+  var minus = document.getElementById('minus');
+  var plus = document.getElementById('plus');
+
+  function won(n){ return n.toLocaleString('en-US'); }
+
+  function money(m){
+    if (m.fare === null) return '<span style="font-size:1.05rem">Fare varies</span>';
+    return 'KRW ' + won(m.fare);
+  }
+
+  function card(m, best){
+    var cls = 'pass' + (best.indexOf(m.id) > -1 ? ' win' : '') + (m.fare === null ? ' off' : '');
+    var total = m.fare === null ? '' : '<p class="per">' + state.pax + ' traveller' + (state.pax>1?'s':'') + ': <strong>KRW ' + won(m.fare*state.pax) + '</strong></p>';
+    var notes = m.notes.map(function(n){ return '<li>' + n + '</li>'; }).join('');
+    return '<article class="' + cls + '">' +
+      '<div class="pass-top"><h3>' + m.label + '</h3><span class="tag">' + m.tag + '</span></div>' +
+      '<p class="amount">' + money(m) + ' <small>' + (m.fare===null?'':'each way') + '</small></p>' +
+      total +
+      '<ul>' + notes + '</ul>' +
+      '<p class="note">' + m.when + '</p>' +
+    '</article>';
+  }
+
+  function render(){
+    var d = DEST[state.dest];
+    hint.textContent = d.hint;
+    paxOut.textContent = state.pax;
+    minus.disabled = state.pax <= 1;
+    plus.disabled = state.pax >= 6;
+
+    // winners among modes that have both a fare and a time
+    var priced = d.modes.filter(function(m){ return m.fare !== null && m.time !== null; });
+    var fastest = priced.length ? priced.reduce(function(a,b){ return a.time <= b.time ? a : b; }) : null;
+    var cheapest = priced.length ? priced.reduce(function(a,b){ return a.fare <= b.fare ? a : b; }) : null;
+    var best = [];
+    if (fastest) best.push(fastest.id);
+    if (cheapest) best.push(cheapest.id);
+
+    compare.innerHTML = d.modes.map(function(m){ return card(m, best); }).join('');
+
+    if (!priced.length) {
+      vBadge.textContent = 'No comparison';
+      vText.innerHTML = '<strong>' + d.name + '</strong> — no direct surface option from Seoul.';
+      verdict.setAttribute('data-tone','warn');
+      return;
+    }
+
+    if (priced.length === 1) {
+      vBadge.textContent = 'Only option';
+      vText.innerHTML = '<strong>' + fastest.label + '</strong> — ' + fastest.timeText + ' and KRW ' + won(fastest.fare) + ' each. Nothing else goes there directly.';
+      verdict.setAttribute('data-tone','good');
+      return;
+    }
+
+    var timeDiff = Math.abs(fastest.time - cheapest.time);
+    var fareDiff = Math.abs(fastest.fare - cheapest.fare);
+    var mins = timeDiff % 60;
+    var hours = (timeDiff - mins) / 60;
+    var tstr = (hours ? hours + 'h ' : '') + (mins ? mins + 'm' : '').trim();
+    vBadge.textContent = (fastest.id === cheapest.id) ? 'Fastest & cheapest' : 'Fastest';
+    vText.innerHTML = '<strong>' + fastest.label + '</strong> — ' + fastest.timeText + ' and KRW ' + won(fastest.fare) + ' each. ' +
+      'The ' + cheapest.label.toLowerCase() + ' is KRW ' + won(fareDiff) + ' cheaper and ' + tstr + ' slower.';
+    verdict.setAttribute('data-tone','teal');
+  }
+
+  document.querySelectorAll('input[name="dest"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      state.dest = r.value;
+      render();
+    });
+  });
+  minus.addEventListener('click', function(){ if (state.pax > 1) { state.pax--; render(); } });
+  plus.addEventListener('click', function(){ if (state.pax < 6) { state.pax++; render(); } });
+
+  render();
+})();
+</script>
+</body>
+</html>
