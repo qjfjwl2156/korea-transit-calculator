@@ -235,6 +235,30 @@ details[open]{background:#fff}
   .promo-alt-meta{display:block;white-space:normal;margin-top:2px}
 }
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- all-in-one bundle banner ---------- */
+.bundle{background:linear-gradient(152deg,#082a33 0%,#0d4a55 58%,#145f57 100%);border:1px solid #0e4f59;color:#eaf4f6;position:relative;overflow:hidden}
+.bundle::after{content:"";position:absolute;right:-130px;top:-150px;width:390px;height:390px;border-radius:50%;
+  background:radial-gradient(circle at 42% 42%,rgba(56,190,170,.30),rgba(56,190,170,0) 66%);pointer-events:none}
+.bundle>*{position:relative;z-index:1}
+.bundle .eyebrow{color:#8fdcc9;margin-bottom:4px}
+.bundle h2{color:#fff}
+.bundle-lede{margin:6px 0 0;font-size:.94rem;color:#c7dde3;max-width:66ch}
+.bundle-lede strong{color:#fff}
+.bundle-buy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.28)}
+.bundle-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.bundle-price b{font-size:1.72rem;font-weight:900;letter-spacing:-.02em;color:#f6c98a;line-height:1.1;font-variant-numeric:tabular-nums}
+.bundle-was{font-size:.95rem;color:rgba(255,255,255,.55);text-decoration:line-through}
+.bundle-save{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(246,201,138,.16);
+  border:1px solid rgba(246,201,138,.5);color:#f6c98a;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.bundle .btn-buy{background:#f6c98a;color:#4a1f0c}
+.bundle .btn-buy:hover{background:#f0bd74;color:#4a1f0c}
+.bundle-list{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.bundle-list li{display:flex;align-items:baseline;gap:9px;padding:9px 0;border-top:1px solid rgba(255,255,255,.13);
+  font-size:.88rem;color:#dbeef0;line-height:1.4;min-width:0}
+.bundle-list li b{font-size:11px;font-weight:900;color:#8fdcc9;letter-spacing:.06em;flex:0 0 18px}
+.bundle-list li span{margin-left:auto;color:rgba(255,255,255,.55);font-size:.74rem;letter-spacing:.06em;white-space:nowrap;padding-left:8px}
+@media (max-width:700px){.bundle-list{grid-template-columns:1fr}.bundle-list li span{padding-left:6px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 @media (max-width:560px){
@@ -436,6 +460,24 @@ details[open]{background:#fff}
         <span class="promo-alt-meta">26-page PDF · $7</span>
         <span class="promo-alt-desc">All 17 cards as full pages for a phone screen, where allergens hide in Korean cooking, and what to say in each kind of restaurant.</span>
       </div>
+    </section>
+
+    <!-- ================= ALL-IN-ONE BUNDLE ================= -->
+    <section class="card bundle" aria-labelledby="bundle">
+      <p class="eyebrow">5 guides · one download</p>
+      <h2 id="bundle">The 2026 All-in-One Bundle</h2>
+      <p class="bundle-lede">Everything above on paper, plus the rest of Korea: <strong>96 pages across five PDFs</strong> — the transit maths and the passes, Seoul's food and beauty streets, the allergy cards you hold up, the shopping aisles, and Busan, Gyeongju and Jeju without a car.</p>
+      <div class="bundle-buy">
+        <span class="bundle-price"><b>$22</b><span class="bundle-was">$37</span><span class="bundle-save">Save $15</span></span>
+        <a class="btn-buy" href="https://4086032999920.gumroad.com/l/korea-travel-all-in-one-bundle-2026" target="_blank" rel="noopener">Get all five<span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="bundle-list">
+        <li><b>01</b>Smart Transit &amp; Trip Budget Planner<span>11 pages</span></li>
+        <li><b>02</b>Seoul K-Beauty, Food &amp; Hotspots<span>12 pages</span></li>
+        <li><b>03</b>Seoul Dining &amp; Allergy Cards<span>26 pages</span></li>
+        <li><b>04</b>Shopping: Daiso &amp; Olive Young<span>16 pages</span></li>
+        <li><b>05</b>Busan, Gyeongju &amp; Jeju, no car<span>31 pages</span></li>
+      </ul>
     </section>
 
     <!-- ================= HOW IT WORKS ================= -->
